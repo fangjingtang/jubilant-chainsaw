@@ -1,0 +1,51 @@
+<!--pages/quickFix/quickFix.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">数据库快速修复</text>
+    <text class="subtitle">解决 "database collection not exists" 错误</text>
+  </view>
+
+  <view class="status-section">
+    <text class="status-label">修复状态:</text>
+    <text class="status-value {{status.includes('失败') ? 'error' : status.includes('完成') ? 'success' : ''}}">{{status}}</text>
+  </view>
+
+  <view class="progress-section">
+    <text class="progress-label">进度:</text>
+    <progress class="progress-bar" percent="{{progress}}" show-info stroke-width="6" />
+  </view>
+
+  <view class="logs-section">
+    <text class="logs-label">修复日志:</text>
+    <scroll-view class="logs-container" scroll-y>
+      <view class="log-item" wx:for="{{logs}}" wx:key="index">
+        <text class="log-time">{{item.split(':')[0]}}:</text>
+        <text class="log-message">{{item.split(':').slice(1).join(':')}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="actions">
+    <button class="btn-primary" bindtap="retryFix" wx:if="{{status.includes('失败') || status.includes('完成')}}">
+      重新修复
+    </button>
+    <button class="btn-secondary" bindtap="gotoFullImport">
+      完整数据导入
+    </button>
+    <button class="btn-success" bindtap="gotoLogin" wx:if="{{status.includes('完成')}}">
+      前往登录
+    </button>
+  </view>
+
+  <view class="instructions">
+    <text class="instructions-title">修复说明:</text>
+    <text class="instructions-text">
+      此工具将自动解决 "database collection not exists" 错误：
+      
+      1. 检查云开发环境
+      2. 创建必要的数据库集合 (users, goods, orders, favorites, categories)
+      3. 导入默认用户数据 (root/root, user001/123456)
+      4. 完成后即可正常登录
+    </text>
+  </view>
+</view>

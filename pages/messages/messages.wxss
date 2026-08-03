@@ -1,0 +1,288 @@
+.messages-page {
+  min-height: 100vh;
+  background: #f7f7f4;
+  color: #252525;
+}
+
+.messages-hero {
+  display: flex;
+  align-items: center;
+  padding: 30rpx 28rpx 34rpx;
+  background: #ffe84d;
+}
+
+.hero-mark {
+  width: 74rpx;
+  height: 74rpx;
+  margin-right: 18rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 24rpx;
+  background: #fff8bd;
+}
+
+.hero-mark > view {
+  position: relative;
+  width: 33rpx;
+  height: 25rpx;
+  border: 4rpx solid #282828;
+  border-radius: 9rpx;
+  box-sizing: border-box;
+}
+
+.hero-mark > view::before,
+.hero-mark > view::after {
+  content: '';
+  position: absolute;
+  top: 8rpx;
+  width: 4rpx;
+  height: 4rpx;
+  border-radius: 50%;
+  background: #282828;
+}
+
+.hero-mark > view::before { left: 7rpx; }
+.hero-mark > view::after { right: 7rpx; }
+
+.hero-copy { min-width: 0; }
+
+.hero-title {
+  display: block;
+  font-size: 42rpx;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -2rpx;
+}
+
+.hero-subtitle {
+  display: block;
+  margin-top: 8rpx;
+  color: #796f31;
+  font-size: 21rpx;
+}
+
+.messages-content {
+  padding: 22rpx 24rpx calc(148rpx + env(safe-area-inset-bottom));
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4rpx 16rpx;
+}
+
+.section-title {
+  font-size: 29rpx;
+  font-weight: 700;
+}
+
+.section-count {
+  color: #999991;
+  font-size: 20rpx;
+}
+
+.conversation-card {
+  overflow: hidden;
+  border: 1rpx solid #eeeeea;
+  border-radius: 20rpx;
+  background: #fff;
+  box-shadow: 0 3rpx 14rpx rgba(0, 0, 0, 0.035);
+}
+
+.conversation-item {
+  min-height: 116rpx;
+  padding: 18rpx 18rpx;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  transition: background 180ms ease, opacity 180ms ease;
+}
+
+.conversation-item:active {
+  background: #fffbed;
+  opacity: 0.82;
+}
+
+.conversation-item + .conversation-item {
+  border-top: 1rpx solid #f1f1ed;
+}
+
+.avatar-wrap {
+  position: relative;
+  width: 76rpx;
+  height: 76rpx;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 24rpx;
+  background: #f2eee4;
+}
+
+.avatar-system { background: #fff1b4; }
+.avatar-order { background: #ffe2d0; }
+.avatar-normal { background: #e4f0ff; }
+
+.avatar-text {
+  max-width: 52rpx;
+  overflow: hidden;
+  color: #494234;
+  font-size: 26rpx;
+  font-weight: 800;
+  line-height: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.avatar-dot {
+  position: absolute;
+  top: -2rpx;
+  right: -2rpx;
+  width: 15rpx;
+  height: 15rpx;
+  border: 3rpx solid #fff;
+  border-radius: 50%;
+  background: #f25f45;
+}
+
+.conversation-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.top-row,
+.bottom-row {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.top-row { margin-bottom: 9rpx; }
+
+.conv-name {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  color: #292929;
+  font-size: 27rpx;
+  font-weight: 700;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.conv-time {
+  width: 74rpx;
+  margin-left: 12rpx;
+  flex-shrink: 0;
+  overflow: hidden;
+  color: #a1a19a;
+  font-size: 19rpx;
+  line-height: 1.2;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.conv-msg {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  color: #8c8c85;
+  font-size: 22rpx;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.unread-badge {
+  min-width: 30rpx;
+  height: 30rpx;
+  margin-left: 12rpx;
+  padding: 0 6rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border-radius: 15rpx;
+  background: #f25f45;
+  color: #fff;
+  font-size: 18rpx;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.row-arrow {
+  width: 11rpx;
+  height: 11rpx;
+  margin-left: 12rpx;
+  flex-shrink: 0;
+  border-top: 2rpx solid #c0c0b8;
+  border-right: 2rpx solid #c0c0b8;
+  transform: rotate(45deg);
+}
+
+.empty-state {
+  min-height: 380rpx;
+  padding: 46rpx 36rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border: 1rpx solid #eeeeea;
+  border-radius: 20rpx;
+  background: #fff;
+}
+
+.empty-mark {
+  width: 94rpx;
+  height: 78rpx;
+  margin-bottom: 22rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 26rpx;
+  background: #fff5bd;
+}
+
+.empty-mark > view {
+  position: relative;
+  width: 42rpx;
+  height: 31rpx;
+  border: 4rpx solid #38342a;
+  border-radius: 11rpx;
+  box-sizing: border-box;
+}
+
+.empty-mark > view::after {
+  content: '';
+  position: absolute;
+  left: 11rpx;
+  bottom: -9rpx;
+  width: 13rpx;
+  height: 13rpx;
+  border-bottom: 4rpx solid #38342a;
+  border-left: 4rpx solid #38342a;
+  transform: skewY(-32deg);
+  background: #fff5bd;
+}
+
+.empty-title {
+  color: #3a3a36;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.empty-text {
+  margin-top: 12rpx;
+  color: #999991;
+  font-size: 21rpx;
+  line-height: 1.55;
+  text-align: center;
+}
+.message-title { letter-spacing: 0; }
+.hero-title { letter-spacing: 0; }

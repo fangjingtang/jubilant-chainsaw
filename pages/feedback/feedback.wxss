@@ -1,0 +1,99 @@
+.page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 24rpx 24rpx 60rpx;
+  background: #f6f6f6;
+}
+
+.card {
+  margin-bottom: 20rpx;
+  padding: 8rpx 28rpx;
+  border-radius: 20rpx;
+  background: #fff;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  min-height: 100rpx;
+}
+
+.label {
+  width: 180rpx;
+  color: #333;
+  font-size: 30rpx;
+  flex-shrink: 0;
+}
+
+.picker {
+  flex: 1;
+}
+
+.picker-value {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  color: #222;
+  font-size: 30rpx;
+}
+
+.picker-arrow {
+  margin-left: 12rpx;
+  color: #bbb;
+  font-size: 40rpx;
+  transform: rotate(90deg);
+}
+
+.input {
+  flex: 1;
+  color: #222;
+  font-size: 30rpx;
+  text-align: right;
+}
+
+.section-label {
+  display: block;
+  padding: 24rpx 0 8rpx;
+  color: #333;
+  font-size: 30rpx;
+}
+
+.textarea {
+  width: 100%;
+  box-sizing: border-box;
+  height: 220rpx;
+  padding: 12rpx 0;
+  color: #222;
+  font-size: 30rpx;
+}
+
+.counter {
+  display: block;
+  padding-bottom: 16rpx;
+  color: #bbb;
+  font-size: 24rpx;
+  text-align: right;
+}
+
+.submit-btn {
+  height: 88rpx;
+  margin-top: 20rpx;
+  border: none;
+  border-radius: 44rpx;
+  background: #FF4D4D;
+  color: #fff;
+  font-size: 30rpx;
+  line-height: 88rpx;
+}
+
+.submit-btn::after {
+  border: none;
+}
+
+.tips {
+  display: block;
+  margin-top: 24rpx;
+  color: #aaa;
+  font-size: 24rpx;
+  text-align: center;
+}

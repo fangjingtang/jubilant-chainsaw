@@ -1,0 +1,11 @@
+<view class="detail-page">
+  <view class="loading" wx:if="{{loading}}">正在加载消息</view>
+  <view class="error-card" wx:elif="{{errorText}}"><text class="error-title">无法查看消息</text><text class="error-text">{{errorText}}</text><button bindtap="goBack">返回</button></view>
+  <view class="detail-card" wx:else>
+    <view class="important-tag" wx:if="{{message.isImportant}}">重要消息</view>
+    <text class="detail-title">{{message.title}}</text>
+    <view class="meta"><text>{{message.author || '平台管理员'}}</text><text>{{message.timeText}}</text></view>
+    <view class="divider"></view>
+    <text class="detail-content">{{message.content}}</text>
+  </view>
+</view>

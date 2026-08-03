@@ -1,0 +1,56 @@
+<!--pages/simpleLogin/simpleLogin.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">登录测试</text>
+    <text class="subtitle">简化版登录页面</text>
+  </view>
+
+  <view class="form">
+    <view class="input-group">
+      <text class="label">用户名</text>
+      <input 
+        class="input" 
+        placeholder="请输入用户名" 
+        value="{{username}}"
+        bindinput="onUsernameInput"
+      />
+    </view>
+
+    <view class="input-group">
+      <text class="label">密码</text>
+      <input 
+        class="input" 
+        placeholder="请输入密码" 
+        value="{{password}}"
+        bindinput="onPasswordInput"
+        password
+      />
+    </view>
+
+    <button 
+      class="login-btn" 
+      bindtap="onLogin"
+      disabled="{{loading}}"
+    >
+      {{loading ? '登录中...' : '登录'}}
+    </button>
+
+    <button 
+      class="test-btn" 
+      bindtap="testUserData"
+      disabled="{{loading}}"
+    >
+      测试用户数据
+    </button>
+  </view>
+
+  <view class="message" wx:if="{{message}}">
+    <text>{{message}}</text>
+  </view>
+
+  <view class="tips">
+    <text class="tip-title">测试账号：</text>
+    <text class="tip-item">root / root</text>
+    <text class="tip-item">user001 / 123456</text>
+  </view>
+</view>

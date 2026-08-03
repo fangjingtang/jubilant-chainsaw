@@ -1,0 +1,108 @@
+/* pages/simpleLogin/simpleLogin.wxss */
+.container {
+  padding: 40rpx;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 60rpx;
+  color: #333;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.subtitle {
+  font-size: 24rpx;
+  opacity: 0.8;
+  display: block;
+}
+
+.form {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 40rpx;
+  border-radius: 15rpx;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.1);
+}
+
+.input-group {
+  margin-bottom: 30rpx;
+}
+
+.label {
+  font-size: 24rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.input {
+  border: 2rpx solid #ddd;
+  border-radius: 10rpx;
+  padding: 20rpx;
+  font-size: 26rpx;
+  background: white;
+}
+
+.login-btn, .test-btn {
+  width: 100%;
+  padding: 20rpx;
+  border-radius: 10rpx;
+  font-size: 26rpx;
+  border: none;
+  color: white;
+  margin-bottom: 15rpx;
+}
+
+.login-btn {
+  background: #4facfe;
+}
+
+.test-btn {
+  background: #00f2fe;
+}
+
+.login-btn[disabled], .test-btn[disabled] {
+  background: #cccccc;
+  color: #999999;
+}
+
+.message {
+  margin-top: 30rpx;
+  padding: 20rpx;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 10rpx;
+  text-align: center;
+  font-size: 24rpx;
+  color: #333;
+}
+
+.tips {
+  margin-top: 40rpx;
+  padding: 20rpx;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 10rpx;
+}
+
+.tip-title {
+  font-size: 24rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.tip-item {
+  font-size: 22rpx;
+  color: #666;
+  display: block;
+  margin-bottom: 5rpx;
+}

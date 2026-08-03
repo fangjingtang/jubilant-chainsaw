@@ -1,0 +1,11 @@
+.page { min-height: 100vh; background: #f7f7f4; color: #292929; }
+.tabs { display: flex; height: 92rpx; padding: 0 28rpx; box-sizing: border-box; background: #fff; border-bottom: 1rpx solid #ecece7; }
+.tab { flex: 1; display: flex; align-items: center; justify-content: center; color: #888880; font-size: 27rpx; }
+.tab.active { color: #292929; font-weight: 700; border-bottom: 6rpx solid #ffe84d; }
+.document { height: calc(100vh - 92rpx); box-sizing: border-box; padding: 38rpx 34rpx 70rpx; }
+.title, .updated, .lead, .heading, .paragraph { display: block; }
+.title { font-size: 40rpx; font-weight: 800; line-height: 1.25; }
+.updated { margin-top: 12rpx; color: #999991; font-size: 21rpx; }
+.lead { margin-top: 30rpx; color: #55554f; font-size: 26rpx; line-height: 1.75; }
+.heading { margin-top: 34rpx; color: #292929; font-size: 29rpx; font-weight: 700; line-height: 1.45; }
+.paragraph { margin-top: 12rpx; color: #55554f; font-size: 25rpx; line-height: 1.78; text-align: justify; }

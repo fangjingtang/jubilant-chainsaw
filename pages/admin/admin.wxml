@@ -1,0 +1,74 @@
+<view class="admin-page">
+  <view class="loading-state" wx:if="{{loading}}"><view class="loading-spinner"></view><text>正在加载管理数据</text></view>
+
+  <view wx:else>
+    <view class="admin-header">
+      <view>
+        <text class="header-eyebrow">LOCAL CONTROL CENTER</text>
+        <text class="header-title">管理员中心</text>
+        <text class="header-subtitle">管理校园交易信息</text>
+      </view>
+      <view class="back-btn" bindtap="goBack"><text>进入前台</text><view></view></view>
+    </view>
+
+    <view class="admin-content">
+      <view class="stats-cards">
+        <view class="stat-card"><text class="stat-number">{{userStats.total}}</text><text class="stat-label">平台用户</text></view>
+        <view class="stat-card"><text class="stat-number">{{goodsStats.total}}</text><text class="stat-label">全部商品</text></view>
+        <view class="stat-card"><text class="stat-number">{{goodsStats.onSale}}</text><text class="stat-label">在售商品</text></view>
+      </view>
+
+      <view class="tab-bar">
+        <view class="tab-item {{activeTab === 'users' ? 'active' : ''}}" bindtap="switchTab" data-tab="users"><text>用户</text><text class="tab-count">{{users.length}}</text></view>
+        <view class="tab-item {{activeTab === 'goods' ? 'active' : ''}}" bindtap="switchTab" data-tab="goods"><text>商品</text><text class="tab-count">{{goods.length}}</text></view>
+        <view class="tab-item {{activeTab === 'notifications' ? 'active' : ''}}" bindtap="switchTab" data-tab="notifications"><text>消息</text><text class="tab-count">{{notifications.length}}</text></view>
+      </view>
+
+      <view class="content-section" wx:if="{{activeTab === 'users'}}">
+        <view class="section-header"><view><text class="section-title">用户信息</text><text class="section-desc">可查看账号资料，删除普通用户</text></view><text class="section-count">{{users.length}} 人</text></view>
+        <view class="list-container">
+          <view class="list-item" wx:for="{{users}}" wx:key="id">
+            <view class="item-content" bindtap="viewUserDetail" data-id="{{item.id}}">
+              <view class="item-avatar"><text>{{item.avatarText}}</text></view>
+              <view class="item-info"><text class="item-title">{{item.username}}</text><text class="item-subtitle">{{item.phone || '未填写手机号'}}</text></view>
+              <view class="item-badge" wx:if="{{item.isAdmin}}"><text>管理员</text></view>
+              <view class="row-arrow"></view>
+            </view>
+            <button class="delete-btn" bindtap="deleteUser" data-id="{{item.id}}" wx:if="{{!item.isAdmin}}">删除</button>
+          </view>
+        </view>
+      </view>
+
+      <view class="content-section" wx:if="{{activeTab === 'goods'}}">
+        <view class="section-header"><view><text class="section-title">商品信息</text><text class="section-desc">查看并清理违规或无效商品</text></view><text class="section-count">{{goods.length}} 件</text></view>
+        <view class="list-container">
+          <view class="list-item" wx:for="{{goods}}" wx:key="id">
+            <view class="item-content" bindtap="viewGoodsDetail" data-id="{{item.id}}">
+              <view class="item-avatar goods-avatar"><text>商</text></view>
+              <view class="item-info"><text class="item-title">{{item.title}}</text><text class="item-subtitle">¥{{item.price || 0}} · {{item.statusText}}</text></view>
+              <view class="row-arrow"></view>
+            </view>
+            <button class="delete-btn" catchtap="deleteGoods" data-id="{{item.id}}">删除</button>
+          </view>
+        </view>
+      </view>
+      <view class="content-section" wx:if="{{activeTab === 'notifications'}}">
+        <view class="section-header">
+          <view><text class="section-title">官方消息</text><text class="section-desc">向已订阅用户发布平台通知</text></view>
+          <button class="publish-msg-btn" bindtap="goToNotificationPublish">发布</button>
+        </view>
+        <view class="list-container" wx:if="{{notifications.length > 0}}">
+          <view class="list-item notification-item" wx:for="{{notifications}}" wx:key="id">
+            <view class="item-content">
+              <view class="item-avatar notification-avatar {{item.isImportant ? 'important-avatar' : ''}}"><text>{{item.isImportant ? '重' : '官'}}</text></view>
+              <view class="item-info"><text class="item-title">{{item.title}}</text><text class="item-subtitle">{{item.author}} · {{item.timeText}} · {{item.statusText}}</text></view>
+            </view>
+            <button class="delete-btn" catchtap="withdrawNotification" data-id="{{item.id}}" wx:if="{{item.status !== 'withdrawn'}}">撤回</button>
+          </view>
+        </view>
+        <view class="admin-empty" wx:else><text>暂未发布官方消息</text></view>
+      </view>
+      <view class="bottom-space"></view>
+    </view>
+  </view>
+</view>

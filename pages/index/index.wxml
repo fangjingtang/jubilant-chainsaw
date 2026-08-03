@@ -1,0 +1,138 @@
+<view class="index-page">
+  <view class="top-area">
+    <view class="top-bar">
+      <view class="brand">闲置</view>
+      <view class="search-box" bindtap="onSearchTap">
+        <view class="search-icon"></view>
+        <text class="search-placeholder">搜一搜校园好物</text>
+      </view>
+      <view class="top-action" bindtap="goToPublish">
+        <view class="top-action-plus"></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="search-overlay" wx:if="{{showSearch}}">
+    <view class="search-input-wrap">
+      <view class="search-icon dark"></view>
+      <input class="search-input" focus placeholder="输入商品关键词" value="{{searchKeyword}}" bindinput="onSearchInput" bindconfirm="onSearchConfirm" confirm-type="search" />
+    </view>
+    <text class="search-confirm" bindtap="onSearchConfirm">搜索</text>
+  </view>
+
+  <scroll-view class="main-scroll" scroll-y lower-threshold="120" bindscrolltolower="loadMore" refresher-enabled bindrefresherrefresh="onRefresh" refresher-triggered="{{refreshing}}">
+    <view class="content-sheet">
+      <view class="shortcut-row">
+        <view class="shortcut-item" wx:for="{{shortcutItems}}" wx:key="id" data-index="{{index}}" bindtap="onShortcutTap">
+          <view class="shortcut-icon theme-{{item.theme}}"><text>{{item.mark}}</text></view>
+          <text class="shortcut-name">{{item.name}}</text>
+        </view>
+      </view>
+
+      <view class="promo-row">
+        <view class="promo-card promo-{{item.theme}}" wx:for="{{promoCards}}" wx:key="id" data-id="{{item.id}}" bindtap="onPromoTap">
+          <view class="promo-copy">
+            <text class="promo-title">{{item.title}}</text>
+            <text class="promo-subtitle">{{item.subtitle}}</text>
+          </view>
+          <view class="promo-badge">{{item.badge}}</view>
+          <view class="promo-orb orb-one"></view>
+          <view class="promo-orb orb-two"></view>
+        </view>
+      </view>
+
+      <view class="feed-heading">
+        <view class="heading-title-wrap">
+          <text class="heading-title">{{sectionTitle}}</text>
+          <view class="heading-mark"></view>
+        </view>
+        <text class="heading-subtitle">同校好物优先看</text>
+      </view>
+
+      <scroll-view class="recommend-tabs" scroll-x show-scrollbar="{{false}}">
+        <view class="recommend-tabs-inner">
+          <view class="recommend-tab {{currentCategory === item.id ? 'active' : ''}}" wx:for="{{recommendTabs}}" wx:key="id" data-category="{{item.id}}" bindtap="onRecommendTabTap">
+            <text>{{item.name}}</text>
+            <view class="recommend-indicator" wx:if="{{currentCategory === item.id}}"></view>
+          </view>
+        </view>
+      </scroll-view>
+
+      <view class="goods-waterfall">
+        <view class="goods-column">
+          <view class="goods-card" wx:for="{{leftColumn}}" wx:key="id" data-id="{{item.id}}" bindtap="goToDetail">
+            <view class="goods-image-wrap">
+              <image class="goods-image" src="{{item.images[0]}}" mode="aspectFill" lazy-load />
+              <text class="condition-badge" wx:if="{{item.conditionText}}">{{item.conditionText}}</text>
+            </view>
+            <view class="goods-info">
+              <text class="goods-title">{{item.title}}</text>
+              <view class="goods-meta" wx:if="{{item.categoryName || item.location}}">
+                <text class="goods-tag" wx:if="{{item.categoryName}}">{{item.categoryName}}</text>
+                <text class="goods-location" wx:if="{{item.location}}">{{item.location}}</text>
+              </view>
+              <view class="goods-price-line">
+                <text class="price-symbol">¥</text><text class="goods-price">{{item.price}}</text>
+                <text class="goods-original" wx:if="{{item.originalPrice}}">¥{{item.originalPrice}}</text>
+              </view>
+              <view class="seller-line">
+                <view class="seller-info">
+                  <image class="seller-avatar" src="{{item.sellerAvatar}}" mode="aspectFill" lazy-load />
+                  <text class="seller-name">{{item.sellerName}}</text>
+                </view>
+                <view class="want-button {{item.isFavorite ? 'active' : ''}}" catchtap="onWantTap" data-id="{{item.id}}">
+                  <view class="want-heart"></view>
+                  <text>{{item.wantCount}}</text>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+        <view class="goods-column">
+          <view class="goods-card" wx:for="{{rightColumn}}" wx:key="id" data-id="{{item.id}}" bindtap="goToDetail">
+            <view class="goods-image-wrap">
+              <image class="goods-image" src="{{item.images[0]}}" mode="aspectFill" lazy-load />
+              <text class="condition-badge" wx:if="{{item.conditionText}}">{{item.conditionText}}</text>
+            </view>
+            <view class="goods-info">
+              <text class="goods-title">{{item.title}}</text>
+              <view class="goods-meta" wx:if="{{item.categoryName || item.location}}">
+                <text class="goods-tag" wx:if="{{item.categoryName}}">{{item.categoryName}}</text>
+                <text class="goods-location" wx:if="{{item.location}}">{{item.location}}</text>
+              </view>
+              <view class="goods-price-line">
+                <text class="price-symbol">¥</text><text class="goods-price">{{item.price}}</text>
+                <text class="goods-original" wx:if="{{item.originalPrice}}">¥{{item.originalPrice}}</text>
+              </view>
+              <view class="seller-line">
+                <view class="seller-info">
+                  <image class="seller-avatar" src="{{item.sellerAvatar}}" mode="aspectFill" lazy-load />
+                  <text class="seller-name">{{item.sellerName}}</text>
+                </view>
+                <view class="want-button {{item.isFavorite ? 'active' : ''}}" catchtap="onWantTap" data-id="{{item.id}}">
+                  <view class="want-heart"></view>
+                  <text>{{item.wantCount}}</text>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="loading-state" wx:if="{{loading}}"><view class="loading-spinner"></view><text>正在加载好物</text></view>
+      <view class="load-more" wx:if="{{noMore && goodsList.length > 0}}">已经到底啦</view>
+      <view class="error-state" wx:if="{{errorMessage && !loading}}">
+        <text class="error-title">加载失败</text>
+        <text class="error-desc">{{errorMessage}}</text>
+        <button class="empty-button" bindtap="retryLoad">重新加载</button>
+      </view>
+
+      <view class="empty-state" wx:if="{{goodsList.length === 0 && !loading && !errorMessage}}">
+        <view class="empty-illustration"></view>
+        <text class="empty-title">暂时没有找到好物</text>
+        <text class="empty-desc">换个关键词或发布你的第一件闲置吧</text>
+        <button class="empty-button" bindtap="goToPublish">去发布</button>
+      </view>
+    </view>
+  </scroll-view>
+</view>

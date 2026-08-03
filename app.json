@@ -1,0 +1,81 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/nearBy/nearBy",
+    "pages/publish/publish",
+    "pages/messages/messages",
+    "pages/profile/profile",
+    "pages/ai/ai",
+    "pages/ai-search/ai-search",
+    "pages/goodsDetail/goodsDetail",
+    "pages/profileEdit/profileEdit",
+    "pages/goodsEdit/goodsEdit",
+    "pages/admin/admin",
+    "pages/adminGoodsDetail/adminGoodsDetail",
+    "pages/login/login",
+    "pages/forgotPassword/forgotPassword",
+    "pages/register/register",
+    "pages/legal/legal",
+    "pages/myGoods/myGoods",
+    "pages/favorites/favorites",
+    "pages/orders/orders",
+    "pages/orderDetail/orderDetail",
+    "pages/address/address",
+    "pages/feedback/feedback",
+    "pages/customerService/customerService",
+    "pages/subscription/subscription",
+    "pages/officialMessages/officialMessages",
+    "pages/officialMessageDetail/officialMessageDetail",
+    "pages/adminNotificationPublish/adminNotificationPublish",
+    "pages/about/about"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTitleText": "校园二手",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f5f5f5"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#999999",
+    "selectedColor": "#FF4D4D",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/nearBy/nearBy",
+        "text": "附近"
+      },
+      {
+        "pagePath": "pages/publish/publish",
+        "text": "卖闲置"
+      },
+      {
+        "pagePath": "pages/messages/messages",
+        "text": "消息"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的"
+      }
+    ]
+  },
+  "usingComponents": {},
+  "sitemapLocation": "sitemap.json",
+  "permission": {
+    "scope.userLocation": {
+      "desc": "我们需要您的位置信息来提供附近商品和定位服务"
+    },
+    "scope.record": {
+      "desc": "我们需要录音权限来实现语音输入功能"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getLocation"
+  ]
+}

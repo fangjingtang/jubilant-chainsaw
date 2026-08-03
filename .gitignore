@@ -1,0 +1,12 @@
+node_modules
+server/uploads/
+server/certs/
+server/*.log
+*.tmp
+*.bak
+
+# 环境变量（含数据库密码等敏感信息）
+.env
+server/.env
+.env.local
+*.local

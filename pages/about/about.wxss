@@ -1,0 +1,98 @@
+.page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 40rpx 24rpx 60rpx;
+  background: #f6f6f6;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40rpx 0 56rpx;
+}
+
+.brand-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 128rpx;
+  height: 128rpx;
+  border-radius: 32rpx;
+  background: #FF4D4D;
+  color: #fff;
+  font-size: 64rpx;
+  font-weight: 700;
+  box-shadow: 0 12rpx 28rpx rgba(255, 77, 77, 0.22);
+}
+
+.brand-name {
+  margin-top: 24rpx;
+  color: #222;
+  font-size: 38rpx;
+  font-weight: 600;
+}
+
+.brand-version {
+  margin-top: 8rpx;
+  color: #999;
+  font-size: 24rpx;
+}
+
+.card {
+  margin-bottom: 20rpx;
+  padding: 28rpx;
+  border-radius: 20rpx;
+  background: #fff;
+}
+
+.card-title {
+  display: block;
+  margin-bottom: 16rpx;
+  color: #222;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.card-text {
+  color: #555;
+  font-size: 28rpx;
+  line-height: 44rpx;
+}
+
+.list-card {
+  border-radius: 20rpx;
+  background: #fff;
+  overflow: hidden;
+}
+
+.list-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 100rpx;
+  margin: 0 28rpx;
+  border-bottom: 2rpx solid #f2f2f2;
+}
+
+.list-row.last {
+  border-bottom: none;
+}
+
+.row-label {
+  color: #333;
+  font-size: 30rpx;
+}
+
+.row-value {
+  color: #888;
+  font-size: 28rpx;
+}
+
+.copyright {
+  display: block;
+  margin-top: 48rpx;
+  color: #bbb;
+  font-size: 24rpx;
+  text-align: center;
+}

@@ -1,0 +1,48 @@
+<!--pages/importData/importData.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">微信云数据库数据导入</text>
+    <text class="env-id">环境ID: cloud1-d8gm9vw5dff9e9082</text>
+  </view>
+
+  <view class="status-section">
+    <text class="status-label">当前状态:</text>
+    <text class="status-value {{importStatus.includes('失败') ? 'error' : ''}}">{{importStatus}}</text>
+  </view>
+
+  <view class="progress-section">
+    <text class="progress-label">进度:</text>
+    <progress class="progress-bar" percent="{{progress}}" show-info stroke-width="6" />
+  </view>
+
+  <view class="actions">
+    <button class="btn-primary" bindtap="startImport" disabled="{{progress > 0 && progress < 100}}">
+      开始导入数据
+    </button>
+    <button class="btn-secondary" bindtap="testConnection">
+      测试连接
+    </button>
+    <button class="btn-clear" bindtap="clearLogs">
+      清空日志
+    </button>
+  </view>
+
+  <view class="logs-section">
+    <text class="logs-label">操作日志:</text>
+    <scroll-view class="logs-container" scroll-y>
+      <view class="log-item" wx:for="{{logs}}" wx:key="index">
+        <text class="log-time">{{item.split(':')[0]}}:</text>
+        <text class="log-message">{{item.split(':').slice(1).join(':')}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="instructions">
+    <text class="instructions-title">使用说明:</text>
+    <text class="instructions-text">
+      1. 点击"开始导入数据"按钮初始化数据库集合并导入数据
+      2. 点击"测试连接"按钮验证云数据库连接状态
+      3. 导入完成后，可以返回登录页面测试登录功能
+    </text>
+  </view>
+</view>

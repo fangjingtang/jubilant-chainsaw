@@ -1,0 +1,52 @@
+<view class="container">
+  <!-- 统计图表卡片 -->
+  <view class="chart-card" wx:if="{{goodsList.length > 0}}">
+    <view class="chart-header">
+      <text class="chart-title">发布内容分类统计</text>
+    </view>
+    <view class="chart-body">
+      <view class="canvas-container">
+        <canvas type="2d" id="pieChart" class="pie-chart"></canvas>
+        <view class="chart-loading" wx:if="{{chartLoading}}">
+          <view class="loading-spinner"></view>
+        </view>
+      </view>
+      <view class="legend-list">
+        <view class="legend-item" wx:for="{{chartData}}" wx:key="name">
+          <view class="color-box" style="background: {{item.color}}"></view>
+          <text class="name">{{item.name}}</text>
+          <text class="percent">{{item.percent}}%</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="goods-list">
+    <view class="goods-item" wx:for="{{goodsList}}" wx:key="id">
+      <image class="goods-image" src="{{item.images[0] || '/images/default-goods.png'}}" mode="aspectFill"/>
+      <view class="goods-info">
+        <text class="goods-title">{{item.title}}</text>
+        <view class="goods-bottom">
+          <text class="goods-price">¥{{item.price}}</text>
+          <text class="goods-status {{item.statusText === 'on_sale' ? 'on-sale' : 'sold'}}">
+            {{item.statusText === 'on_sale' ? '出售中' : (item.statusText === 'off' ? '已下架' : '已售出')}}
+          </text>
+        </view>
+        <view class="goods-meta">
+          <text class="time">{{item.publishTime}}</text>
+          <text class="views">浏览 {{item.views || 0}}</text>
+        </view>
+      </view>
+      <view class="goods-actions">
+        <text class="action-btn edit" bindtap="editGoods" data-id="{{item.id}}">编辑</text>
+        <text class="action-btn delete" bindtap="deleteGoods" data-id="{{item.id}}">删除</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{goodsList.length === 0}}">
+    <text class="empty-icon">📦</text>
+    <text class="empty-text">{{filter === 'sold' ? '暂无卖出的商品' : '暂无发布的商品'}}</text>
+    <button class="publish-btn" bindtap="goToPublish">去发布</button>
+  </view>
+</view>

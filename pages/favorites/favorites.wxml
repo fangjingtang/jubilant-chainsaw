@@ -1,0 +1,42 @@
+<view class="container">
+  <!-- 收藏商品分组展示 -->
+  <block wx:for="{{groupedGoods}}" wx:key="categoryName" wx:for-item="group">
+    <view class="category-section">
+      <view class="category-header">
+        <text class="category-title">{{group.categoryName}}</text>
+        <text class="category-count">{{group.list.length}} 件商品</text>
+      </view>
+      
+      <view class="goods-list">
+        <view 
+          class="goods-item" 
+          wx:for="{{group.list}}" 
+          wx:key="id"
+          bindtap="goToDetail"
+          data-id="{{item.id}}"
+        >
+          <image class="goods-image" src="{{item.images[0] || '/images/default-goods.png'}}" mode="aspectFill"/>
+          <view class="goods-info">
+            <text class="goods-title">{{item.title}}</text>
+            <view class="goods-bottom">
+              <text class="goods-price">¥{{item.price}}</text>
+            </view>
+            <view class="goods-meta">
+              <text class="time">{{item.publishTime}}</text>
+            </view>
+          </view>
+          <view class="favorite-btn" catchtap="removeFavorite" data-id="{{item.id}}">
+            <text>❤️</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <view class="empty" wx:if="{{goodsList.length === 0}}">
+    <text class="empty-icon">🤍</text>
+    <text class="empty-text">暂无收藏的商品</text>
+    <text class="empty-subtext">看到喜欢的商品，点击收藏图标即可收藏</text>
+    <button class="browse-btn" bindtap="goToIndex">去逛逛</button>
+  </view>
+</view>

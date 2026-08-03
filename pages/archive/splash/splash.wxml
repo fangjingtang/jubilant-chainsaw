@@ -1,0 +1,14 @@
+<view class="splash-container">
+  <view class="logo-container">
+    <view class="logo"></view>
+  </view>
+  <view class="app-name">
+    <text class="name">酒店管理系统</text>
+  </view>
+  <view class="loading">
+    <view class="loading-bar">
+      <view class="loading-progress"></view>
+    </view>
+    <text class="loading-text">加载中...</text>
+  </view>
+</view>

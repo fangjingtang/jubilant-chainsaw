@@ -1,0 +1,98 @@
+<view class="container fade-in-up">
+  <view class="form">
+    <!-- 图片上传 -->
+    <view class="form-item">
+      <text class="label">商品图片 <text class="required">*</text></text>
+      <view class="image-list">
+        <view class="image-item hover-scale" wx:for="{{images}}" wx:key="*this">
+          <image src="{{item}}" mode="aspectFill"/>
+          <view class="image-badge" wx:if="{{index === 0}}">主图</view>
+          <text class="delete-btn hover-scale" bindtap="deleteImage" data-index="{{index}}">×</text>
+          <view class="image-controls" wx:if="{{images.length > 1}}">
+            <view class="move-btn" bindtap="moveImage" data-index="{{index}}" data-direction="left" wx:if="{{index > 0}}">◀</view>
+            <view class="move-btn" bindtap="moveImage" data-index="{{index}}" data-direction="right" wx:if="{{index < images.length - 1}}">▶</view>
+          </view>
+        </view>
+        <view class="upload-btn hover-scale" bindtap="chooseImage" wx:if="{{images.length < 9}}">
+          <view class="plus-icon">+</view>
+          <text class="text">{{images.length}}/9</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 标题 -->
+    <view class="form-item">
+      <text class="label">商品标题 <text class="required">*</text></text>
+      <input 
+        class="input" 
+        placeholder="请输入商品标题，描述商品特点"
+        value="{{title}}"
+        bindinput="onTitleInput"
+      />
+    </view>
+
+    <!-- 分类 -->
+    <view class="form-item">
+      <text class="label">商品分类 <text class="required">*</text></text>
+      <view class="category-grid">
+        <view 
+          class="category-icon-item hover-scale {{category === item.id ? 'active' : ''}}" 
+          wx:for="{{categories}}" 
+          wx:key="id"
+          bindtap="selectCategory"
+          data-id="{{item.id}}"
+          data-name="{{item.name}}"
+          style="animation-delay: {{index * 0.05}}s"
+        >
+          <view class="icon-wrapper">
+            <text class="icon">{{item.icon}}</text>
+          </view>
+          <text class="name">{{item.name}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 价格 -->
+    <view class="form-item">
+      <text class="label">价格 <text class="required">*</text></text>
+      <view class="price-input">
+        <text class="symbol">¥</text>
+        <input 
+          type="digit" 
+          placeholder="0.00"
+          value="{{price}}"
+          bindinput="onPriceInput"
+        />
+      </view>
+    </view>
+
+    <!-- 描述 -->
+    <view class="form-item">
+      <text class="label">商品描述</text>
+      <textarea 
+        class="textarea" 
+        placeholder="描述商品的品牌型号、新旧程度、入手渠道、使用感受等..."
+        value="{{description}}"
+        bindinput="onDescriptionInput"
+        maxlength="500"
+      />
+      <text class="count">{{description.length}}/500</text>
+    </view>
+
+    <!-- 交易地点 -->
+    <view class="form-item">
+      <text class="label">交易地点</text>
+      <input
+        class="input"
+        placeholder="请输入交易地点"
+        value="{{tradeAddress}}"
+        bindinput="onTradeAddressInput"
+      />
+    </view>
+
+    <!-- 保存按钮 -->
+    <button class="submit-btn hover-scale" bindtap="saveGoods" disabled="{{loading}}">
+      {{loading ? '保存中...' : '保存修改'}}
+    </button>
+  </view>
+</view>

@@ -1,0 +1,119 @@
+/* pages/quickFix/quickFix.wxss */
+.container {
+  padding: 20rpx;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 40rpx;
+  color: white;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.subtitle {
+  font-size: 24rpx;
+  opacity: 0.9;
+  display: block;
+}
+
+.status-section, .progress-section, .logs-section, .instructions {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 30rpx;
+  border-radius: 15rpx;
+  margin-bottom: 20rpx;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.1);
+}
+
+.status-label, .progress-label, .logs-label, .instructions-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 15rpx;
+}
+
+.status-value {
+  font-size: 26rpx;
+  color: #07c160;
+}
+
+.status-value.error {
+  color: #fa5151;
+}
+
+.status-value.success {
+  color: #07c160;
+  font-weight: bold;
+}
+
+.progress-bar {
+  width: 100%;
+}
+
+.logs-container {
+  max-height: 200rpx;
+  border: 1rpx solid #eee;
+  border-radius: 8rpx;
+  padding: 15rpx;
+  background: #f9f9f9;
+}
+
+.log-item {
+  padding: 8rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+  font-size: 22rpx;
+}
+
+.log-item:last-child {
+  border-bottom: none;
+}
+
+.log-time {
+  color: #999;
+  margin-right: 10rpx;
+}
+
+.log-message {
+  color: #333;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 15rpx;
+}
+
+.btn-primary, .btn-secondary, .btn-success {
+  padding: 25rpx;
+  border-radius: 10rpx;
+  font-size: 28rpx;
+  border: none;
+  color: white;
+}
+
+.btn-primary {
+  background: #fa5151;
+}
+
+.btn-secondary {
+  background: #10aeff;
+}
+
+.btn-success {
+  background: #07c160;
+}
+
+.instructions-text {
+  font-size: 24rpx;
+  color: #666;
+  line-height: 1.6;
+}

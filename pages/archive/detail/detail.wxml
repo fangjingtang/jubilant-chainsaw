@@ -1,0 +1,8 @@
+<view class="container">
+  <view class="title">{{news.title}}</view>
+  <view class="info">
+    <text>发布部门：{{news.author}}</text>
+    <text>发布时间：{{news.time}}</text>
+  </view>
+  <view class="content">{{news.content}}</view>
+</view>

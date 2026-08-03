@@ -1,0 +1,22 @@
+[
+  {
+    "_id": "favorites_1",
+    "_openid": "system",
+    "id": 1,
+    "userId": 1,
+    "goodsId": 4,
+    "created_at": "2026-03-27 09:26:15",
+    "createdAt": "2026-04-16T12:38:08.649Z",
+    "updatedAt": "2026-04-16T12:38:08.649Z"
+  },
+  {
+    "_id": "favorites_2",
+    "_openid": "system",
+    "id": 2,
+    "userId": 2,
+    "goodsId": 6,
+    "created_at": "2026-03-30 20:01:24",
+    "createdAt": "2026-04-16T12:38:08.649Z",
+    "updatedAt": "2026-04-16T12:38:08.649Z"
+  }
+]

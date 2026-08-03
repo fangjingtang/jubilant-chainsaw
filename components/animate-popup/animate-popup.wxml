@@ -1,0 +1,6 @@
+<view class="popup-wrapper {{show ? 'show' : ''}} {{position}}" hidden="{{!rendered}}">
+  <view class="mask" bindtap="onMaskTap"></view>
+  <view class="content-wrapper {{show ? 'content-show' : ''}}" style="transition-duration: {{duration}}ms">
+    <slot></slot>
+  </view>
+</view>

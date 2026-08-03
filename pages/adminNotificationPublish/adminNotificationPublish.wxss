@@ -1,0 +1,17 @@
+.publish-page { min-height: 100vh; padding: 30rpx 24rpx 72rpx; box-sizing: border-box; background: #f7f7f4; color: #30302c; }
+.page-head { padding: 8rpx 8rpx 28rpx; }
+.head-title { display: block; font-size: 42rpx; font-weight: 800; }
+.head-desc { display: block; margin-top: 10rpx; color: #898981; font-size: 23rpx; }
+.form-card { overflow: hidden; border: 1rpx solid #eeeae2; border-radius: 20rpx; background: #fff; }
+.field { padding: 28rpx; }
+.field + .field, .important-row { border-top: 1rpx solid #f0eee8; }
+.field-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18rpx; }
+.field-label { display: block; font-size: 28rpx; font-weight: 700; }
+.field-count { color: #aaa9a1; font-size: 20rpx; }
+.field input, .field textarea { width: 100%; box-sizing: border-box; color: #3c3c37; font-size: 26rpx; line-height: 1.6; }
+.content-field textarea { height: 350rpx; }
+.important-row { padding: 25rpx 28rpx; display: flex; align-items: center; justify-content: space-between; }
+.important-desc { display: block; margin-top: 8rpx; color: #999991; font-size: 21rpx; }
+.publish-btn { height: 86rpx; margin-top: 36rpx; border-radius: 43rpx; background: #ff8124; color: #fff; font-size: 29rpx; font-weight: 700; line-height: 86rpx; }
+.publish-btn::after { border: 0; }
+.publish-btn[disabled] { opacity: .65; }

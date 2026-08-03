@@ -1,0 +1,52 @@
+<view class="container">
+  <!-- 数据库搜索结果区域 -->
+  <view wx:if="{{showSearchResults && searchResults.length > 0}}" class="search-results-area">
+    <view class="search-results-header">
+      <text class="search-title">🔍 相关商品推荐</text>
+      <text class="close-btn" bindtap="closeSearchResults">✕</text>
+    </view>
+    <scroll-view class="search-results-list" scroll-x>
+      <view class="search-results-content">
+        <view wx:for="{{searchResults}}" wx:key="id" class="search-result-item" bindtap="onTapSearchResult" data-id="{{item.id}}">
+          <image class="result-image" src="{{item.images[0] || '../../images/default-goods.png'}}" mode="aspectFill"></image>
+          <view class="result-info">
+            <text class="result-title">{{item.title}}</text>
+            <text class="result-price">¥{{item.price}}</text>
+            <text wx:if="{{item.originalPrice}}" class="result-original-price">¥{{item.originalPrice}}</text>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 聊天消息列表 -->
+  <scroll-view class="chat-list" scroll-y scroll-into-view="{{lastMessageId}}" scroll-with-animation>
+    <view wx:for="{{messages}}" wx:key="index" id="msg-{{index}}" class="message-item {{item.role === 'user' ? 'user-msg' : 'ai-msg'}}">
+      <view class="avatar">
+        <image src="{{item.role === 'user' ? '../../images/default-avatar.png' : '../../images/default-avatar.png'}}" mode="aspectFill"></image>
+      </view>
+      <view class="content">
+        <text selectable>{{item.content}}</text>
+      </view>
+    </view>
+    <view wx:if="{{loading}}" class="message-item ai-msg">
+      <view class="avatar">
+        <image src="../../images/default-avatar.png" mode="aspectFill"></image>
+      </view>
+      <view class="content loading-dots">
+        <text>正在思考...</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 底部输入栏 -->
+  <view class="input-area">
+    <input class="input" value="{{inputValue}}" placeholder="输入你想问的问题..." bindinput="onInput" confirm-type="send" bindconfirm="onSend" />
+    <button class="send-btn" bindtap="onSend" disabled="{{!inputValue || loading}}">发送</button>
+  </view>
+
+  <!-- 清空按钮 -->
+  <view class="clear-btn" bindtap="clearChat">
+    <text>清空对话</text>
+  </view>
+</view>

@@ -1,0 +1,63 @@
+<view class="detail-page">
+  <view class="loading-state" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text>正在加载商品详情</text>
+  </view>
+
+  <view class="error-state" wx:elif="{{errorText}}">
+    <view class="error-icon">!</view>
+    <text class="error-title">无法查看该商品</text>
+    <text class="error-desc">{{errorText}}</text>
+    <view class="retry-btn" bindtap="loadGoodsDetail">重新加载</view>
+    <view class="back-link" bindtap="goBack">返回管理列表</view>
+  </view>
+
+  <view wx:elif="{{goods}}">
+    <view class="detail-header">
+      <view class="header-back" bindtap="goBack"><view></view><text>商品管理</text></view>
+      <view class="header-copy">
+        <text class="header-eyebrow">GOODS REVIEW</text>
+        <text class="header-title">商品详情</text>
+      </view>
+      <view class="header-id">#{{goods.id}}</view>
+    </view>
+
+    <scroll-view class="detail-scroll" scroll-y>
+      <view class="gallery-card">
+        <scroll-view class="gallery-scroll" scroll-x wx:if="{{goods.imageCount}}">
+          <image class="goods-image" wx:for="{{goods.images}}" wx:key="*this" src="{{item}}" mode="aspectFill" data-url="{{item}}" bindtap="previewImage" />
+        </scroll-view>
+        <view class="empty-image" wx:else><text>暂无商品图片</text></view>
+        <text class="image-count" wx:if="{{goods.imageCount}}">{{goods.imageCount}} 张图片</text>
+      </view>
+
+      <view class="summary-card">
+        <view class="title-row"><text class="goods-title">{{goods.title}}</text><text class="status-badge {{goods.statusClass}}">{{goods.statusText}}</text></view>
+        <text class="goods-price">¥{{goods.priceText}}</text>
+        <view class="meta-row"><text class="category-tag">{{goods.category}}</text><text class="meta-text">库存 {{goods.stock}}</text><text class="meta-text">收藏 {{goods.favoriteCount}}</text></view>
+      </view>
+
+      <view class="info-card">
+        <text class="card-title">商品描述</text>
+        <text class="description">{{goods.descriptionText}}</text>
+      </view>
+
+      <view class="info-card">
+        <text class="card-title">发布与交易信息</text>
+        <view class="info-row"><text class="info-label">卖家</text><text class="info-value">{{goods.sellerName}}</text></view>
+        <view class="info-row"><text class="info-label">交易方式</text><text class="info-value">{{goods.deliveryText}}</text></view>
+        <view class="info-row"><text class="info-label">交易地址</text><text class="info-value multi-line">{{goods.addressText}}</text></view>
+        <view class="info-row"><text class="info-label">发布时间</text><text class="info-value">{{goods.createdAtText}}</text></view>
+        <view class="info-row last-row"><text class="info-label">最近更新</text><text class="info-value">{{goods.updatedAtText}}</text></view>
+      </view>
+
+      <view class="audit-note"><text>管理员可查看全部商品信息，并可清理违规或无效商品。</text></view>
+      <view class="bottom-space"></view>
+    </scroll-view>
+
+    <view class="action-bar">
+      <view class="back-action" bindtap="goBack">返回列表</view>
+      <button class="delete-action" bindtap="deleteGoods" loading="{{deleting}}" disabled="{{deleting}}">删除商品</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,23 @@
+<view class="subscription-page">
+  <view class="hero">
+    <text class="hero-title">官方消息订阅</text>
+    <text class="hero-desc">接收平台规则、交易安全和服务更新等站内消息</text>
+  </view>
+
+  <view class="subscription-card" wx:if="{{!loading}}">
+    <view class="setting-copy">
+      <text class="setting-title">接收官方消息</text>
+      <text class="setting-desc">开启后，新发布的官方消息会显示在消息页</text>
+    </view>
+    <switch checked="{{subscribed}}" color="#ff8124" disabled="{{saving}}" bindchange="changeSubscription" />
+  </view>
+
+  <view class="loading-state" wx:if="{{loading}}"><text>正在加载订阅状态</text></view>
+
+  <view class="tip-card">
+    <text class="tip-title">消息接收说明</text>
+    <text class="tip-text">该设置仅控制小程序内的官方消息，不会发送微信模板通知或短信。</text>
+  </view>
+
+  <button class="inbox-button" bindtap="goToOfficialMessages">查看官方消息</button>
+</view>

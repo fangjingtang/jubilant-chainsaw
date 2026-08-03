@@ -1,0 +1,51 @@
+<view class="messages-page">
+  <view class="messages-hero">
+    <view class="hero-mark"><view></view></view>
+    <view class="hero-copy">
+      <text class="hero-title">消息</text>
+      <text class="hero-subtitle">交易动态和咨询消息都会出现在这里</text>
+    </view>
+  </view>
+
+  <view class="messages-content">
+    <view class="section-heading">
+      <text class="section-title">全部消息</text>
+      <text class="section-count">{{conversations.length}} 条会话</text>
+    </view>
+
+    <view class="conversation-card" wx:if="{{conversations.length > 0}}">
+      <view
+        class="conversation-item"
+        wx:for="{{conversations}}"
+        wx:key="id"
+        bindtap="goToChat"
+        data-id="{{item.id}}"
+        data-name="{{item.name}}"
+      >
+        <view class="avatar-wrap avatar-{{item.type}}">
+          <text class="avatar-text">{{item.avatarText}}</text>
+          <view class="avatar-dot" wx:if="{{item.unread > 0}}"></view>
+        </view>
+        <view class="conversation-info">
+          <view class="top-row">
+            <text class="conv-name">{{item.name}}</text>
+            <text class="conv-time">{{item.time}}</text>
+          </view>
+          <view class="bottom-row">
+            <text class="conv-msg">{{item.lastMsg}}</text>
+            <view class="unread-badge" wx:if="{{item.unread > 0}}">
+              <text>{{item.unread > 99 ? '99+' : item.unread}}</text>
+            </view>
+          </view>
+        </view>
+        <view class="row-arrow"></view>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:else>
+      <view class="empty-mark"><view></view></view>
+      <text class="empty-title">暂时还没有消息</text>
+      <text class="empty-text">浏览商品或发起咨询后，消息会显示在这里</text>
+    </view>
+  </view>
+</view>

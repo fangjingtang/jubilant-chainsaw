@@ -1,0 +1,94 @@
+<view class="container">
+  <!-- 商品图片画廊 -->
+  <swiper class="goods-gallery" wx:if="{{goods.images && goods.images.length > 0}}" indicator-dots="{{goods.images.length > 1}}" current="{{currentSwiperIndex}}" bindchange="onSwiperChange" circular="true">
+    <swiper-item wx:for="{{goods.images}}" wx:key="*this">
+      <image src="{{item}}" mode="aspectFit" class="goods-image" lazy-load bindtap="previewImages" data-index="{{index}}" />
+    </swiper-item>
+  </swiper>
+  <view class="goods-gallery goods-gallery-empty" wx:else>
+    <image src="/images/default-goods.png" mode="aspectFit" class="goods-image" />
+  </view>
+  <view class="image-count" wx:if="{{goods.images && goods.images.length > 1}}">
+    <text>{{currentSwiperIndex + 1}} / {{goods.images.length}}</text>
+  </view>
+
+  <!-- 价格与标题 -->
+  <view class="price-section">
+    <view class="price-row">
+      <view class="current-price"><text class="price-symbol">¥</text><text class="price-value">{{goods.price}}</text></view>
+      <view class="original-price" wx:if="{{goods.originalPrice}}"><text class="original-label">原价</text><text class="original-value">¥{{goods.originalPrice}}</text></view>
+    </view>
+    <view class="promotion-tags" wx:if="{{goods.tags && goods.tags.length > 0}}"><text class="promotion-tag" wx:for="{{goods.tags}}" wx:key="index">{{item}}</text></view>
+    <text class="goods-title">{{goods.title}}</text>
+  </view>
+
+  <!-- 服务保障 -->
+  <view class="service-section">
+    <view class="service-item"><text class="service-dot">✓</text><text class="service-text">校园面交</text></view>
+    <view class="service-item"><text class="service-dot">✓</text><text class="service-text">当面验货</text></view>
+    <view class="service-item"><text class="service-dot">✓</text><text class="service-text">平台保障</text></view>
+    <view class="service-more" bindtap="showServiceDetail"><text>交易说明</text><text class="arrow">›</text></view>
+  </view>
+
+  <!-- 商品信息 -->
+  <view class="info-section">
+    <view class="info-title">商品信息</view>
+    <view class="info-content">
+      <view class="info-row"><text class="info-label">分类</text><text class="info-value">{{goods.categoryName || '其他'}}</text></view>
+      <view class="info-row"><text class="info-label">位置</text><text class="info-value">{{goods.location.address || goods.tradeAddress || '未填写'}}</text></view>
+      <view class="info-row"><text class="info-label">发布时间</text><text class="info-value">{{goods.publishTime || '未知'}}</text></view>
+      <view class="info-row" wx:if="{{goods.views}}"><text class="info-label">浏览</text><text class="info-value">{{goods.views}} 次</text></view>
+    </view>
+  </view>
+
+  <!-- 商品描述 -->
+  <view class="description-section" wx:if="{{goods.description}}">
+    <view class="info-title">商品描述</view>
+    <view class="description-content"><text>{{goods.description}}</text></view>
+  </view>
+
+  <!-- 卖家信息 -->
+  <view class="seller-section">
+    <view class="info-title">卖家信息</view>
+    <view class="seller-content">
+      <image class="seller-avatar" src="{{goods.sellerAvatar || '/images/default-avatar.png'}}" mode="aspectFill" />
+      <view class="seller-info">
+        <view class="seller-name-row">
+          <text class="seller-name">{{goods.sellerName || '匿名卖家'}}</text>
+          <view class="seller-credit"><text class="credit-text">校园认证</text></view>
+        </view>
+        <text class="seller-desc">{{goods.sellerCampus || goods.campus || '同校交易，沟通更方便'}}</text>
+        <button class="contact-btn" bindtap="contactSeller">联系卖家</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 商品详情图片 -->
+  <view class="detail-images" wx:if="{{goods.detailImages && goods.detailImages.length > 0}}">
+    <view class="info-title">商品详情</view>
+    <image wx:for="{{goods.detailImages}}" wx:key="index" src="{{item}}" mode="widthFix" class="detail-image" lazy-load bindtap="previewDetailImage" data-index="{{index}}" />
+  </view>
+
+  <view class="bottom-placeholder"></view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar">
+    <view class="action-icons">
+      <view class="icon-item" bindtap="toggleFavorite">
+        <text class="icon">{{isFavorite ? '♥' : '♡'}}</text>
+        <text class="icon-text">{{isFavorite ? '已收藏' : '收藏'}}</text>
+      </view>
+      <view class="icon-item" bindtap="shareGoods">
+        <text class="icon share-symbol">↗</text>
+        <text class="icon-text">分享</text>
+      </view>
+      <view class="icon-item" bindtap="contactSeller">
+        <text class="icon chat-symbol">•••</text>
+        <text class="icon-text">客服</text>
+      </view>
+    </view>
+    <view class="action-buttons">
+      <button class="buy-btn" bindtap="buyGoods" disabled="{{purchasing}}">{{purchasing ? '提交中...' : '立即购买'}}</button>
+    </view>
+  </view>
+</view>

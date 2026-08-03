@@ -1,0 +1,28 @@
+[
+  {
+    "_id": "users_1",
+    "_openid": "system",
+    "id": 1,
+    "username": "user001",
+    "phone": 13800138000,
+    "password": 123456,
+    "campus": "主校区",
+    "avatar": "",
+    "created_at": "2026-03-27 08:09:23",
+    "createdAt": "2026-04-16T12:38:08.649Z",
+    "updatedAt": "2026-04-16T12:38:08.649Z"
+  },
+  {
+    "_id": "users_2",
+    "_openid": "system",
+    "id": 2,
+    "username": "root",
+    "phone": 123456789,
+    "password": "root",
+    "campus": "主校区",
+    "avatar": "",
+    "created_at": "2026-03-28 08:50:12",
+    "createdAt": "2026-04-16T12:38:08.649Z",
+    "updatedAt": "2026-04-16T12:38:08.649Z"
+  }
+]

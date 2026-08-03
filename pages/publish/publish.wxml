@@ -1,0 +1,89 @@
+<view class="publish-page">
+  <scroll-view class="publish-scroll" scroll-y>
+    <view class="publish-intro">
+      <text class="intro-title">发布闲置</text>
+      <text class="intro-subtitle">认真描述，让同校同学更快发现你的好物</text>
+    </view>
+
+    <view class="form-card photo-card">
+      <view class="card-heading">
+        <view><text class="card-title">上传商品图片</text><text class="required-mark">*</text></view>
+        <text class="card-helper">首图将作为封面 · 最多 9 张</text>
+      </view>
+      <view class="image-grid">
+        <view class="image-item" wx:for="{{images}}" wx:key="*this">
+          <image src="{{item}}" mode="aspectFill" />
+          <text class="cover-label" wx:if="{{index === 0}}">封面</text>
+          <view class="image-delete" bindtap="deleteImage" data-index="{{index}}"><view></view></view>
+        </view>
+        <button class="image-upload" wx:if="{{images.length < 9}}" plain="true" bindtap="chooseImage" data-source="album" style="margin:0;padding:0;line-height:1;">
+          <view class="upload-icon" aria-label="图片">
+            <view class="upload-icon-sun"></view>
+            <view class="upload-icon-hill upload-icon-hill-back"></view>
+            <view class="upload-icon-hill upload-icon-hill-front"></view>
+          </view>
+          <text class="upload-text">添加图片</text>
+          <text class="upload-count">{{images.length}}/9</text>
+        </button>
+      </view>
+      <view class="photo-tools">
+        <view class="photo-tool" bindtap="chooseImage" data-source="album"><view class="tool-icon tool-album"></view><text>从相册选择</text></view>
+        <view class="photo-tool" bindtap="takePhoto"><view class="tool-icon tool-camera"></view><text>拍摄商品</text></view>
+      </view>
+      <text class="upload-progress" wx:if="{{uploadProgress}}">{{uploadProgress}}</text>
+    </view>
+
+    <view class="form-card">
+      <view class="card-heading compact"><view><text class="card-title">商品信息</text><text class="required-mark">*</text></view></view>
+      <view class="form-row title-row">
+        <text class="form-label">标题</text>
+        <input class="row-input" placeholder="如：九成新台灯，宿舍自取" value="{{title}}" bindinput="onTitleInput" maxlength="50" />
+      </view>
+      <view class="field-note">{{title.length}}/50</view>
+      <view class="row-divider"></view>
+      <view class="category-title"><text>选择分类</text><text class="category-hint">{{categoryName || '请选择'}}</text></view>
+      <view class="category-grid">
+        <view class="cate-item {{category === item.id ? 'active' : ''}}" wx:for="{{categories}}" wx:key="id" catchtap="selectCategory" data-id="{{item.id}}" data-name="{{item.name}}">
+          <text class="cate-mark">{{index === 0 ? '数' : index === 1 ? '书' : index === 2 ? '衣' : index === 3 ? '动' : index === 4 ? '日' : '其'}}</text>
+          <text class="cate-name">{{item.name}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="form-card">
+      <view class="card-heading compact"><view><text class="card-title">价格</text><text class="required-mark">*</text></view><text class="card-helper">合理定价更容易成交</text></view>
+      <view class="price-entry">
+        <text class="price-prefix">¥</text>
+        <input class="price-input" type="digit" placeholder="请输入售价" value="{{price}}" bindinput="onPriceInput" />
+        <text class="price-unit">元</text>
+      </view>
+    </view>
+
+    <view class="form-card">
+      <view class="card-heading compact"><text class="card-title">商品描述</text><text class="card-helper">{{description.length}}/500</text></view>
+      <textarea class="description-input" placeholder="补充商品成色、使用情况、购买时间等，会更容易被同学看到" value="{{description}}" bindinput="onDescInput" maxlength="500" auto-height />
+    </view>
+
+    <view class="form-card location-card">
+      <view class="card-heading compact"><text class="card-title">交易地点</text><text class="card-helper">建议校内公共区域交易</text></view>
+      <view class="location-entry">
+        <view class="location-pin"><view></view></view>
+        <input class="location-input" placeholder="如：滁州学院会峰校区" value="{{address}}" bindinput="onAddressInput" />
+      </view>
+    </view>
+
+    <view class="publish-tip">发布即代表你已确认商品信息真实，并愿意遵守校园交易规范</view>
+    <view class="publish-inline-btn" wx:if="{{false}}">
+      <button class="publish-button publish-button-inline {{loading ? 'disabled' : ''}}" bindtap="publish" disabled="{{loading}}">
+        <text>{{loading ? '正在发布...' : '确认发布'}}</text>
+      </button>
+    </view>
+    <view class="bottom-space"></view>
+  </scroll-view>
+
+  <view class="publish-footer">
+    <button class="publish-button publish-footer-btn {{loading ? 'disabled' : ''}}" bindtap="publish" disabled="{{loading}}">
+      <text>{{loading ? '正在发布...' : '确认发布'}}</text>
+    </button>
+  </view>
+</view>

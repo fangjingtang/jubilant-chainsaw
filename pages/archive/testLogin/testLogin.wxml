@@ -1,0 +1,31 @@
+<view class="container">
+  <view class="header">
+    <text class="title">登录功能测试</text>
+    <text class="subtitle">验证云数据库登录功能</text>
+  </view>
+
+  <view class="button-group">
+    <button class="test-btn" bindtap="testRootLogin" disabled="{{loading}}">
+      {{loading ? '测试中...' : '测试root用户登录'}}
+    </button>
+    
+    <button class="test-btn" bindtap="testUser001Login" disabled="{{loading}}">
+      {{loading ? '测试中...' : '测试user001用户登录'}}
+    </button>
+    
+    <button class="clear-btn" bindtap="clearResult" disabled="{{loading}}">
+      清除结果
+    </button>
+  </view>
+
+  <view class="result-area" wx:if="{{testResult}}">
+    <text class="result-title">测试结果：</text>
+    <text class="result-content">{{testResult}}</text>
+  </view>
+
+  <view class="info-box">
+    <text class="info-title">测试账号信息：</text>
+    <text class="info-item">用户名: root | 密码: root</text>
+    <text class="info-item">用户名: user001 | 密码: 123456</text>
+  </view>
+</view>

@@ -1,0 +1,13 @@
+<view class="tab-bar {{isIPhoneX ? 'iphonex' : ''}}">
+  <view
+    wx:for="{{list}}"
+    wx:key="key"
+    class="tab-item {{selectedIndex === index ? 'selected' : ''}}"
+    data-index="{{index}}"
+    data-path="{{item.pagePath}}"
+    bindtap="switchTab"
+  >
+    <view class="tab-icon icon-{{item.key}} {{selectedIndex === index ? 'on' : ''}}"></view>
+    <text class="tab-text">{{item.text}}</text>
+  </view>
+</view>

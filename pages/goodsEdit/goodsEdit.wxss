@@ -1,0 +1,352 @@
+.container {
+  padding: 20rpx;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+.form {
+  background: #fff;
+  border-radius: 12rpx;
+  padding: 30rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.form-item {
+  margin-bottom: 30rpx;
+}
+
+.label {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 15rpx;
+}
+
+.required {
+  color: #ff4d4f;
+  margin-left: 5rpx;
+}
+
+/* 图片上传 */
+.image-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15rpx;
+}
+
+.image-item {
+  position: relative;
+  width: 150rpx;
+  height: 150rpx;
+  border-radius: 8rpx;
+  overflow: hidden;
+  background: #f0f0f0;
+}
+
+.image-item image {
+  width: 100%;
+  height: 100%;
+}
+
+.image-badge {
+  position: absolute;
+  top: 8rpx;
+  left: 8rpx;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 20rpx;
+  padding: 4rpx 8rpx;
+  border-radius: 4rpx;
+}
+
+.delete-btn {
+  position: absolute;
+  top: 8rpx;
+  right: 8rpx;
+  width: 32rpx;
+  height: 32rpx;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 24rpx;
+  line-height: 32rpx;
+  text-align: center;
+  border-radius: 50%;
+}
+
+.image-controls {
+  position: absolute;
+  bottom: 8rpx;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 8rpx;
+}
+
+.move-btn {
+  width: 32rpx;
+  height: 32rpx;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 20rpx;
+  line-height: 32rpx;
+  text-align: center;
+  border-radius: 50%;
+}
+
+.upload-btn {
+  width: 150rpx;
+  height: 150rpx;
+  border: 2rpx dashed #ddd;
+  border-radius: 8rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: #fafafa;
+}
+
+.plus-icon {
+  font-size: 48rpx;
+  color: #999;
+  margin-bottom: 10rpx;
+}
+
+.upload-btn .text {
+  font-size: 20rpx;
+  color: #999;
+}
+
+/* 输入框 */
+.input {
+  width: 100%;
+  height: 80rpx;
+  border: 2rpx solid #e8e8e8;
+  border-radius: 8rpx;
+  padding: 0 20rpx;
+  font-size: 28rpx;
+  background: #fafafa;
+}
+
+.input:focus {
+  border-color: #1890ff;
+  background: #fff;
+}
+
+/* 分类选择 */
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20rpx;
+}
+
+.category-icon-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx;
+  border: 2rpx solid #e8e8e8;
+  border-radius: 8rpx;
+  background: #fafafa;
+  transition: all 0.3s;
+}
+
+.category-icon-item.active {
+  border-color: #1890ff;
+  background: #e6f7ff;
+}
+
+.icon-wrapper {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: #f0f0f0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 10rpx;
+}
+
+.icon {
+  font-size: 40rpx;
+}
+
+.category-icon-item .name {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.category-icon-item.active .name {
+  color: #1890ff;
+  font-weight: 600;
+}
+
+/* 价格输入 */
+.price-input {
+  display: flex;
+  align-items: center;
+  border: 2rpx solid #e8e8e8;
+  border-radius: 8rpx;
+  background: #fafafa;
+  padding: 0 20rpx;
+}
+
+.symbol {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+  margin-right: 10rpx;
+}
+
+.price-input input {
+  flex: 1;
+  height: 80rpx;
+  font-size: 28rpx;
+  background: transparent;
+}
+
+/* 标签 */
+.tag-input {
+  display: flex;
+  gap: 15rpx;
+  margin-bottom: 15rpx;
+}
+
+.tag-input input {
+  flex: 1;
+  height: 70rpx;
+  border: 2rpx solid #e8e8e8;
+  border-radius: 8rpx;
+  padding: 0 20rpx;
+  font-size: 26rpx;
+  background: #fafafa;
+}
+
+.add-tag-btn {
+  width: 120rpx;
+  height: 70rpx;
+  line-height: 70rpx;
+  font-size: 26rpx;
+  background: #1890ff;
+  color: #fff;
+  border: none;
+  border-radius: 8rpx;
+  padding: 0;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.tag-item {
+  display: inline-flex;
+  align-items: center;
+  background: #f0f0f0;
+  border-radius: 16rpx;
+  padding: 8rpx 16rpx;
+  font-size: 24rpx;
+  color: #666;
+}
+
+.tag-item .delete {
+  margin-left: 8rpx;
+  font-size: 20rpx;
+  color: #999;
+}
+
+/* 描述 */
+.textarea {
+  width: 100%;
+  min-height: 200rpx;
+  border: 2rpx solid #e8e8e8;
+  border-radius: 8rpx;
+  padding: 20rpx;
+  font-size: 26rpx;
+  background: #fafafa;
+  resize: none;
+}
+
+.textarea:focus {
+  border-color: #1890ff;
+  background: #fff;
+}
+
+.count {
+  display: block;
+  text-align: right;
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 8rpx;
+}
+
+/* 选择器 */
+.picker {
+  height: 80rpx;
+  border: 2rpx solid #e8e8e8;
+  border-radius: 8rpx;
+  padding: 0 20rpx;
+  line-height: 80rpx;
+  font-size: 28rpx;
+  background: #fafafa;
+}
+
+.picker.placeholder {
+  color: #999;
+}
+
+/* 保存按钮 */
+.submit-btn {
+  width: 100%;
+  height: 90rpx;
+  line-height: 90rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  background: #1890ff;
+  color: #fff;
+  border: none;
+  border-radius: 8rpx;
+  margin-top: 20rpx;
+}
+
+.submit-btn:disabled {
+  background: #ccc;
+}
+
+/* 动画 */
+.fade-in-up {
+  animation: fadeInUp 0.5s ease-out;
+}
+
+.stagger-item {
+  animation: fadeInUp 0.3s ease-out;
+}
+
+.hover-scale {
+  transition: transform 0.2s;
+}
+
+.hover-scale:active {
+  transform: scale(0.95);
+}
+
+.hover-opacity {
+  transition: opacity 0.2s;
+}
+
+.hover-opacity:active {
+  opacity: 0.8;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

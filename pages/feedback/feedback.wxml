@@ -1,0 +1,30 @@
+<view class="page">
+  <view class="card">
+    <view class="row">
+      <text class="label">反馈类型</text>
+      <picker class="picker" range="{{types}}" value="{{typeIndex}}" bindchange="onTypeChange">
+        <view class="picker-value">
+          <text>{{types[typeIndex]}}</text>
+          <text class="picker-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="card">
+    <text class="section-label">问题描述</text>
+    <textarea class="textarea" placeholder="请描述你遇到的问题或建议，方便我们改进"
+      maxlength="{{maxLength}}" value="{{content}}" bindinput="onContentInput" />
+    <text class="counter">{{content.length}}/{{maxLength}}</text>
+  </view>
+
+  <view class="card">
+    <view class="row">
+      <text class="label">联系方式</text>
+      <input class="input" placeholder="手机号/微信（选填）" value="{{contact}}" bindinput="onContactInput" />
+    </view>
+  </view>
+
+  <button class="submit-btn" bindtap="onSubmit">提交反馈</button>
+  <text class="tips">我们会认真查看每一条反馈，感谢你的支持</text>
+</view>

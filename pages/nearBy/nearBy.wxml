@@ -1,0 +1,99 @@
+<view class="nearby-page">
+  <view class="nearby-hero">
+    <view class="hero-top">
+      <view>
+        <text class="hero-eyebrow">校园交易</text>
+        <text class="hero-title">附近好物</text>
+      </view>
+      <view class="hero-locator" bindtap="requestLocation">
+        <view class="locator-icon"></view>
+        <text>{{hasLocation ? '重定位' : '开启定位'}}</text>
+      </view>
+    </view>
+
+    <view class="location-card {{hasLocation ? 'ready' : ''}}">
+      <view class="location-mark"><view></view></view>
+      <view class="location-copy">
+        <text class="location-label">{{hasLocation ? '当前所在区域' : '按距离发现好物'}}</text>
+        <text class="location-name">{{locationName}}</text>
+      </view>
+      <view class="location-action" bindtap="requestLocation">{{locationStatus === 'locating' ? '定位中' : '刷新'}}</view>
+    </view>
+    <text class="location-tip" wx:if="{{!hasLocation}}">开启定位后，商品将按离你最近的顺序展示</text>
+    <view class="manual-location" wx:if="{{!hasLocation}}">
+      <text class="manual-location-label">无法定位？手动选择校园</text>
+      <picker mode="selector" range="{{campusOptions}}" value="{{manualCampusIndex}}" bindchange="onManualCampusChange">
+        <view class="manual-location-picker">{{campusOptions[manualCampusIndex]}}<text>⌄</text></view>
+      </picker>
+    </view>
+  </view>
+
+  <scroll-view class="nearby-scroll" scroll-y lower-threshold="140" bindscrolltolower="loadMore" refresher-enabled bindrefresherrefresh="onRefresh" refresher-triggered="{{refreshing}}">
+    <view class="nearby-content">
+      <view class="filter-section">
+        <view class="section-head">
+          <text class="section-title">查找范围</text>
+          <text class="section-hint">{{hasLocation ? '按直线距离排序' : '可先浏览全部商品'}}</text>
+        </view>
+        <view class="radius-row">
+          <view class="radius-option {{radiusMeters === item.value ? 'active' : ''}}" wx:for="{{radiusOptions}}" wx:key="value" data-radius="{{item.value}}" bindtap="onRadiusChange">
+            <text>{{item.label}}</text>
+          </view>
+        </view>
+      </view>
+
+      <scroll-view class="category-scroll" scroll-x show-scrollbar="{{false}}">
+        <view class="category-row">
+          <view class="category-chip {{activeCategory === item.id ? 'active' : ''}}" wx:for="{{categories}}" wx:key="id" data-category="{{item.id}}" bindtap="onCategoryChange">
+            <text>{{item.name}}</text>
+          </view>
+        </view>
+      </scroll-view>
+
+      <view class="result-head">
+        <view class="result-title-wrap">
+          <text class="result-title">离你最近</text>
+          <view class="result-accent"></view>
+        </view>
+        <text class="result-note" wx:if="{{hasLocation}}">已定位</text>
+        <text class="result-note" wx:else>全部商品</text>
+      </view>
+
+      <view class="goods-grid" wx:if="{{goodsList.length > 0}}">
+        <view class="goods-card" wx:for="{{goodsList}}" wx:key="id" data-id="{{item.id}}" bindtap="goToDetail">
+          <view class="goods-image-wrap">
+            <image class="goods-image" src="{{item.images[0]}}" mode="aspectFill" lazy-load />
+            <text class="distance-badge" wx:if="{{item.distanceLabel}}">{{item.distanceLabel}}</text>
+          </view>
+          <view class="goods-info">
+            <text class="goods-title">{{item.title}}</text>
+            <view class="goods-tag-row">
+              <text class="goods-tag">{{item.categoryName}}</text>
+              <text class="pickup-area">{{item.pickupArea}}</text>
+            </view>
+            <view class="goods-bottom">
+              <view><text class="price-sign">¥</text><text class="goods-price">{{item.price}}</text></view>
+              <text class="seller-name">{{item.sellerName}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="empty-state" wx:if="{{goodsList.length === 0 && !loading && !errorMessage}}">
+        <view class="empty-map"><view class="empty-pin"></view></view>
+        <text class="empty-title">{{hasLocation ? '这个范围内还没有商品' : '附近商品等待你的发现'}}</text>
+        <text class="empty-desc">{{hasLocation ? '试试扩大查找范围，或看看全校好物' : '开启定位后，可按距离优先查看'}}</text>
+        <button class="primary-button" wx:if="{{!hasLocation}}" bindtap="requestLocation">开启定位</button>
+        <button class="primary-button" wx:else bindtap="goToPublish">发布附近好物</button>
+      </view>
+
+      <view class="error-state" wx:if="{{errorMessage && !loading}}">
+        <text>{{errorMessage}}</text>
+        <text class="retry-text" bindtap="retryLoad">重新加载</text>
+      </view>
+
+      <view class="loading-state" wx:if="{{loading}}"><view class="loading-spinner"></view><text>正在寻找附近好物</text></view>
+      <view class="load-more" wx:if="{{noMore && goodsList.length > 0}}">已展示当前范围内的全部商品</view>
+    </view>
+  </scroll-view>
+</view>

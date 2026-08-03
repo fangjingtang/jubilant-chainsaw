@@ -1,0 +1,9 @@
+<view class="publish-page">
+  <view class="page-head"><text class="head-title">发布官方消息</text><text class="head-desc">消息仅发送至已订阅的站内用户</text></view>
+  <view class="form-card">
+    <view class="field"><view class="field-top"><text class="field-label">消息标题</text><text class="field-count">{{title.length}}/100</text></view><input maxlength="100" placeholder="例如：交易安全提醒" value="{{title}}" bindinput="onTitleInput" /></view>
+    <view class="field content-field"><view class="field-top"><text class="field-label">消息正文</text><text class="field-count">{{content.length}}/5000</text></view><textarea maxlength="5000" placeholder="请输入需要通知给订阅用户的内容" value="{{content}}" bindinput="onContentInput" /></view>
+    <view class="important-row"><view><text class="field-label">标记为重要消息</text><text class="important-desc">重要消息会使用醒目标识</text></view><switch checked="{{isImportant}}" color="#ff8124" bindchange="onImportantChange" /></view>
+  </view>
+  <button class="publish-btn" loading="{{submitting}}" disabled="{{submitting}}" bindtap="publish">{{submitting ? '发布中...' : '确认发布'}}</button>
+</view>

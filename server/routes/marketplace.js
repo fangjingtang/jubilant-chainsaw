@@ -1,0 +1,30 @@
+const express = require('express');
+const controller = require('../controllers/marketplaceController');
+const { requireAuth } = require('../middleware/auth');
+
+const router = express.Router();
+router.post('/auth/login', controller.login);
+router.post('/auth/register', controller.register);
+router.get('/auth/password-reset/question', controller.passwordRecoveryQuestion);
+router.post('/auth/password-reset', controller.resetPassword);
+router.get('/auth/profile', requireAuth, controller.profile);
+router.post('/auth/profile/update', requireAuth, controller.updateProfile);
+router.get('/auth/profile/history', requireAuth, controller.profileHistory);
+router.post('/auth/profile/rollback', requireAuth, controller.rollbackProfile);
+router.get('/goods/list', controller.listGoods);
+router.get('/goods/detail/:id', controller.detailGoods);
+router.post('/goods/publish', requireAuth, controller.publishGoods);
+router.get('/goods/my', requireAuth, controller.myGoods);
+router.get('/goods/edit/:id', requireAuth, controller.detailGoods);
+router.put('/goods/edit/:id', requireAuth, controller.editGoods);
+router.delete('/goods/delete/:id', requireAuth, controller.deleteGoods);
+router.post('/orders/create', requireAuth, controller.createOrder);
+router.get('/orders/list', requireAuth, controller.listOrders);
+router.get('/orders/detail/:id', requireAuth, controller.orderDetail);
+router.post('/orders/cancel/:id', requireAuth, controller.cancelOrder);
+router.post('/orders/confirm/:id', requireAuth, controller.confirmOrder);
+router.post('/favorites/add', requireAuth, controller.addFavorite);
+router.post('/favorites/remove', requireAuth, controller.removeFavorite);
+router.get('/favorites/list', requireAuth, controller.listFavorites);
+
+module.exports = router;

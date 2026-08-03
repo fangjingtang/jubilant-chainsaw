@@ -1,0 +1,21 @@
+<view class="help-page">
+  <view class="help-hero">
+    <text class="help-eyebrow">校园交易帮助</text>
+    <text class="help-title">先查一下，问题马上解决</text>
+    <input class="help-search" placeholder="搜索发布、订单、交易规则" value="{{keyword}}" bindinput="onKeywordInput" />
+  </view>
+
+  <view class="help-actions">
+    <view class="help-action" bindtap="goToMessages"><text class="help-action-title">进入消息</text><text>联系卖家，查看沟通记录</text></view>
+    <view class="help-action" bindtap="goToOrders"><text class="help-action-title">查看订单</text><text>处理交付、售后和争议</text></view>
+  </view>
+
+  <view class="faq-list">
+    <text class="faq-heading">常见问题</text>
+    <view class="faq-item" wx:for="{{filteredFaqs}}" wx:key="question" data-index="{{index}}" bindtap="toggleFaq">
+      <view class="faq-question"><text>{{item.question}}</text><text>{{item.open ? '−' : '+'}}</text></view>
+      <text class="faq-answer" wx:if="{{item.open}}">{{item.answer}}</text>
+    </view>
+    <view class="help-empty" wx:if="{{filteredFaqs.length === 0}}">没有找到相关问题，请换个关键词。</view>
+  </view>
+</view>

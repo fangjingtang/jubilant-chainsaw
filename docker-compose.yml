@@ -1,0 +1,39 @@
+
+version: '3.8'
+
+services:
+  db-biao:
+    image: mysql:5.7
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+      MYSQL_DATABASE: biao
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./server/database/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  db-xiaochengxu:
+    image: mysql:5.7
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+      MYSQL_DATABASE: xiaochengxu
+    ports:
+      - "3307:3306"
+    volumes:
+      - ./server/database/enhanced_schema.sql:/docker-entrypoint-initdb.d/init.sql
+
+  api-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      - DB_HOST_A=db-biao
+      - DB_HOST_B=db-xiaochengxu
+      - DB_USER=root
+      - DB_PASSWORD=${DB_PASSWORD}
+      - JWT_SECRET=${JWT_SECRET}
+    depends_on:
+      - db-biao
+      - db-xiaochengxu
+    ports:
+      - "3000:3000"

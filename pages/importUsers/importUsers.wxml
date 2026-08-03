@@ -1,0 +1,62 @@
+<!--pages/importUsers/importUsers.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">用户数据导入</text>
+    <text class="subtitle">解决 "用户名或密码错误" 问题</text>
+  </view>
+
+  <view class="status-section">
+    <text class="status-label">当前状态:</text>
+    <text class="status-value {{status.includes('失败') ? 'error' : status.includes('成功') ? 'success' : ''}}">{{status}}</text>
+  </view>
+
+  <view class="progress-section">
+    <text class="progress-label">导入进度:</text>
+    <progress class="progress-bar" percent="{{progress}}" show-info stroke-width="6" />
+  </view>
+
+  <view class="actions">
+    <button class="btn-primary" bindtap="importUsersNow" disabled="{{progress > 0 && progress < 100}}">
+      立即导入用户数据
+    </button>
+    <button class="btn-secondary" bindtap="testLogin" wx:if="{{status.includes('成功')}}">
+      测试登录功能
+    </button>
+    <button class="btn-success" bindtap="gotoLogin" wx:if="{{status.includes('成功')}}">
+      前往登录页面
+    </button>
+  </view>
+
+  <view class="logs-section">
+    <text class="logs-label">操作日志:</text>
+    <scroll-view class="logs-container" scroll-y>
+      <view class="log-item" wx:for="{{logs}}" wx:key="index">
+        <text class="log-time">{{item.split(':')[0]}}:</text>
+        <text class="log-message">{{item.split(':').slice(1).join(':')}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="user-info" wx:if="{{importedUsers.length > 0}}">
+    <text class="info-title">已导入的用户:</text>
+    <view class="user-list">
+      <view class="user-item" wx:for="{{importedUsers}}" wx:key="username">
+        <text class="user-name">{{item.username}}</text>
+        <text class="user-details">手机: {{item.phone}} | 密码: {{item.password}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="instructions">
+    <text class="instructions-title">说明:</text>
+    <text class="instructions-text">
+      数据库集合已经创建成功！现在只需要导入用户数据即可解决登录问题。
+      
+      点击"立即导入用户数据"按钮，系统将导入以下默认用户：
+      • 用户名: root, 密码: root
+      • 用户名: user001, 密码: 123456
+      
+      导入完成后即可正常登录。
+    </text>
+  </view>
+</view>

@@ -1,0 +1,224 @@
+.page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 24rpx 24rpx 180rpx;
+  background: #f6f6f6;
+}
+
+/* 地址卡片 */
+.address-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.address-card {
+  border-radius: 20rpx;
+  background: #fff;
+  overflow: hidden;
+}
+
+.address-body {
+  padding: 28rpx 28rpx 20rpx;
+}
+
+.address-top {
+  display: flex;
+  align-items: center;
+}
+
+.address-name {
+  color: #222;
+  font-size: 32rpx;
+  font-weight: 600;
+  line-height: 44rpx;
+}
+
+.address-phone {
+  margin-left: 20rpx;
+  color: #666;
+  font-size: 28rpx;
+  line-height: 44rpx;
+}
+
+.default-tag {
+  margin-left: 16rpx;
+  padding: 2rpx 12rpx;
+  border-radius: 6rpx;
+  background: #FF4D4D;
+  color: #fff;
+  font-size: 20rpx;
+  line-height: 30rpx;
+}
+
+.address-detail {
+  display: block;
+  margin-top: 12rpx;
+  color: #444;
+  font-size: 28rpx;
+  line-height: 40rpx;
+}
+
+.address-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 28rpx;
+  border-top: 2rpx solid #f2f2f2;
+}
+
+.action-left {
+  display: flex;
+  align-items: center;
+}
+
+.radio {
+  color: #bbb;
+  font-size: 30rpx;
+  line-height: 40rpx;
+}
+
+.radio-on {
+  color: #FF4D4D;
+}
+
+.action-text {
+  margin-left: 10rpx;
+  color: #666;
+  font-size: 26rpx;
+}
+
+.action-right {
+  display: flex;
+  align-items: center;
+}
+
+.action-btn {
+  margin-left: 32rpx;
+  color: #666;
+  font-size: 28rpx;
+}
+
+.action-btn.delete {
+  color: #FF4D4D;
+}
+
+/* 空状态 */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 180rpx;
+}
+
+.empty-icon {
+  color: #d5d5d5;
+  font-size: 120rpx;
+  line-height: 1;
+}
+
+.empty-text {
+  margin-top: 24rpx;
+  color: #666;
+  font-size: 30rpx;
+}
+
+.empty-sub {
+  margin-top: 8rpx;
+  color: #aaa;
+  font-size: 24rpx;
+}
+
+/* 底部按钮 */
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 16rpx 24rpx calc(16rpx + env(safe-area-inset-bottom));
+  background: #fff;
+  box-shadow: 0 -2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+.add-btn {
+  height: 88rpx;
+  border: none;
+  border-radius: 44rpx;
+  background: #FF4D4D;
+  color: #fff;
+  font-size: 30rpx;
+  line-height: 88rpx;
+}
+
+.add-btn::after {
+  border: none;
+}
+
+/* 表单弹层 */
+.mask {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.form-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 28rpx 28rpx 0 0;
+  background: #fff;
+  padding-bottom: calc(32rpx + env(safe-area-inset-bottom));
+}
+
+.form-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 96rpx;
+  padding: 0 32rpx;
+  border-bottom: 2rpx solid #f2f2f2;
+}
+
+.form-title {
+  color: #222;
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.form-cancel {
+  color: #999;
+  font-size: 30rpx;
+}
+
+.form-save {
+  color: #FF4D4D;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.form-item {
+  display: flex;
+  align-items: center;
+  min-height: 100rpx;
+  padding: 0 32rpx;
+  border-bottom: 2rpx solid #f4f4f4;
+}
+
+.form-label {
+  width: 180rpx;
+  color: #333;
+  font-size: 30rpx;
+  flex-shrink: 0;
+}
+
+.form-input {
+  flex: 1;
+  color: #222;
+  font-size: 30rpx;
+}
+
+.switch-item {
+  justify-content: space-between;
+}

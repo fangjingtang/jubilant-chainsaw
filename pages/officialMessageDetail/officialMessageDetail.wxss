@@ -1,0 +1,13 @@
+.detail-page { min-height: 100vh; padding: 28rpx 24rpx 72rpx; box-sizing: border-box; background: #f7f7f4; color: #32322e; }
+.loading { padding: 90rpx 0; color: #999991; font-size: 25rpx; text-align: center; }
+.detail-card, .error-card { padding: 34rpx 30rpx; border: 1rpx solid #eeeae2; border-radius: 20rpx; background: #fff; }
+.important-tag { display: inline-block; padding: 7rpx 14rpx; border-radius: 9rpx; background: #ffe5df; color: #d85d45; font-size: 20rpx; }
+.detail-title { display: block; margin-top: 18rpx; color: #292925; font-size: 38rpx; font-weight: 800; line-height: 1.4; }
+.meta { margin-top: 18rpx; display: flex; justify-content: space-between; color: #9c9b94; font-size: 22rpx; }
+.divider { height: 1rpx; margin: 28rpx 0; background: #eeeae4; }
+.detail-content { display: block; color: #4f4f49; font-size: 27rpx; line-height: 1.9; white-space: pre-wrap; }
+.error-card { text-align: center; }
+.error-title { display: block; font-size: 31rpx; font-weight: 700; }
+.error-text { display: block; margin-top: 14rpx; color: #8c8b84; font-size: 23rpx; }
+.error-card button { width: 180rpx; height: 70rpx; margin: 28rpx auto 0; border-radius: 35rpx; background: #ff8124; color: #fff; font-size: 24rpx; line-height: 70rpx; }
+.error-card button::after { border: 0; }

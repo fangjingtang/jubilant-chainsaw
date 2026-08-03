@@ -1,0 +1,9 @@
+{
+  "usingComponents": {},
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "navigationBarTitleText": "校园闲置",
+  "navigationBarBackgroundColor": "#FFE84D",
+  "navigationBarTextStyle": "black",
+  "backgroundColor": "#FFE84D"
+}

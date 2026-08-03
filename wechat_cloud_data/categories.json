@@ -1,0 +1,74 @@
+[
+  {
+    "_id": "categories_1",
+    "_openid": "system",
+    "id": 1,
+    "code": "electronics",
+    "name": "数码电子",
+    "icon": "电子",
+    "sort": 1,
+    "created_at": "2026-03-27 08:33:15",
+    "createdAt": "2026-04-16T12:38:08.649Z",
+    "updatedAt": "2026-04-16T12:38:08.649Z"
+  },
+  {
+    "_id": "categories_2",
+    "_openid": "system",
+    "id": 2,
+    "code": "books",
+    "name": "图书教材",
+    "icon": "图书",
+    "sort": 2,
+    "created_at": "2026-03-27 08:33:15",
+    "createdAt": "2026-04-16T12:38:08.649Z",
+    "updatedAt": "2026-04-16T12:38:08.649Z"
+  },
+  {
+    "_id": "categories_3",
+    "_openid": "system",
+    "id": 3,
+    "code": "clothes",
+    "name": "服装鞋帽",
+    "icon": "服装",
+    "sort": 3,
+    "created_at": "2026-03-27 08:33:15",
+    "createdAt": "2026-04-16T12:38:08.649Z",
+    "updatedAt": "2026-04-16T12:38:08.649Z"
+  },
+  {
+    "_id": "categories_4",
+    "_openid": "system",
+    "id": 4,
+    "code": "sports",
+    "name": "运动户外",
+    "icon": "运动",
+    "sort": 4,
+    "created_at": "2026-03-27 08:33:15",
+    "createdAt": "2026-04-16T12:38:08.649Z",
+    "updatedAt": "2026-04-16T12:38:08.649Z"
+  },
+  {
+    "_id": "categories_5",
+    "_openid": "system",
+    "id": 5,
+    "code": "daily",
+    "name": "生活用品",
+    "icon": "生活",
+    "sort": 5,
+    "created_at": "2026-03-27 08:33:15",
+    "createdAt": "2026-04-16T12:38:08.649Z",
+    "updatedAt": "2026-04-16T12:38:08.649Z"
+  },
+  {
+    "_id": "categories_6",
+    "_openid": "system",
+    "id": 6,
+    "code": "others",
+    "name": "其他",
+    "icon": "其他",
+    "sort": 6,
+    "created_at": "2026-03-27 08:33:15",
+    "createdAt": "2026-04-16T12:38:08.649Z",
+    "updatedAt": "2026-04-16T12:38:08.649Z"
+  }
+]

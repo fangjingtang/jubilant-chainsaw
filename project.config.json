@@ -1,0 +1,102 @@
+{
+  "setting": {
+    "es6": true,
+    "postcss": true,
+    "minified": true,
+    "uglifyFileName": false,
+    "enhance": true,
+    "packNpmRelationList": [],
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    },
+    "useCompilerPlugins": false,
+    "minifyWXML": true,
+    "urlCheck": false,
+    "compileWorklet": false,
+    "uploadWithSourceMap": true,
+    "packNpmManually": false,
+    "minifyWXSS": true,
+    "localPlugins": false,
+    "disableUseStrict": false,
+    "condition": false,
+    "swc": true,
+    "disableSWC": false
+  },
+  "compileType": "miniprogram",
+  "simulatorPluginLibVersion": {},
+  "packOptions": {
+    "ignore": [
+      {
+        "value": "docs",
+        "type": "folder"
+      },
+      {
+        "value": "server",
+        "type": "folder"
+      },
+      {
+        "value": "tests",
+        "type": "folder"
+      },
+      {
+        "value": "tools",
+        "type": "folder"
+      },
+      {
+        "value": "database",
+        "type": "folder"
+      },
+      {
+        "value": "rule",
+        "type": "folder"
+      },
+      {
+        "value": "*.md",
+        "type": "file"
+      },
+      {
+        "value": "*.pdf",
+        "type": "file"
+      },
+      {
+        "value": "*.log",
+        "type": "file"
+      },
+      {
+        "value": "Dockerfile",
+        "type": "file"
+      },
+      {
+        "value": "docker-compose.yml",
+        "type": "file"
+      },
+      {
+        "value": ".env",
+        "type": "file"
+      },
+      {
+        "value": "test_sync.js",
+        "type": "file"
+      },
+      {
+        "value": ".sql",
+        "type": "suffix"
+      }
+    ],
+    "include": []
+  },
+  "appid": "wxc00ac0bd87bbb2da",
+  "editorSetting": {},
+  "network": {
+    "request": {
+      "domain": [
+        "https://api.xf-yun.com",
+        "http://101.201.117.194:5000",
+        "http://101.201.117.194:5001"
+      ]
+    }
+  },
+  "libVersion": "3.14.3"
+}

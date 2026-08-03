@@ -1,0 +1,117 @@
+<!--pages/indexOptimization/indexOptimization.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">数据库索引优化</text>
+    <text class="subtitle">提升查询性能，优化用户体验</text>
+  </view>
+
+  <!-- 标签页导航 -->
+  <view class="tabs">
+    <view 
+      class="tab {{activeTab === 'indexes' ? 'active' : ''}}" 
+      bindtap="switchTab" 
+      data-tab="indexes"
+    >
+      索引管理
+    </view>
+    <view 
+      class="tab {{activeTab === 'report' ? 'active' : ''}}" 
+      bindtap="switchTab" 
+      data-tab="report"
+    >
+      优化报告
+    </view>
+    <view 
+      class="tab {{activeTab === 'logs' ? 'active' : ''}}" 
+      bindtap="switchTab" 
+      data-tab="logs"
+    >
+      操作日志
+    </view>
+  </view>
+
+  <!-- 索引管理 -->
+  <view class="tab-content" wx:if="{{activeTab === 'indexes'}}">
+    <view class="section">
+      <text class="section-title">推荐创建的索引</text>
+      
+      <view class="collection-section" wx:for="{{indexLinks}}" wx:for-item="collection" wx:for-index="collectionName" wx:key="collectionName">
+        <text class="collection-name">{{collectionName}} 集合</text>
+        
+        <view class="index-list">
+          <view class="index-item" wx:for="{{collection}}" wx:for-item="index" wx:key="name">
+            <view class="index-header">
+              <text class="index-name">{{index.name}}</text>
+              <text class="index-fields">{{index.fields}}</text>
+            </view>
+            <text class="index-desc">{{index.description}}</text>
+            <view class="index-actions">
+              <button class="btn-copy" bindtap="copyIndexLink" data-link="{{index.link}}">复制链接</button>
+              <button class="btn-open" bindtap="openIndexPage" data-link="{{index.link}}">创建索引</button>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="optimization-tips">
+      <text class="tips-title">优化建议</text>
+      <view class="tip-item">
+        <text class="tip-text">💡 登录查询优化：移除 _openid 条件，系统用户可能没有此字段</text>
+        <button class="btn-tip" bindtap="optimizeLoginQuery">查看详情</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 优化报告 -->
+  <view class="tab-content" wx:if="{{activeTab === 'report'}}">
+    <view class="section">
+      <view class="report-header">
+        <text class="section-title">索引优化报告</text>
+        <button class="btn-refresh" bindtap="refreshReport">刷新</button>
+      </view>
+      
+      <view class="report-info" wx:if="{{optimizationReport}}">
+        <text class="info-item">生成时间: {{optimizationReport.timestamp}}</text>
+        <text class="info-item">环境: {{optimizationReport.environment}}</text>
+        
+        <view class="performance-section">
+          <text class="section-subtitle">性能分析</text>
+          <view class="performance-item" wx:for="{{optimizationReport.optimizationTips}}" wx:key="index" wx:if="{{item.performance}}">
+            <text class="query-name">{{item.query}}</text>
+            <text class="query-performance {{item.performance.performance === '需要优化' ? 'warning' : ''}}">
+              性能: {{item.performance.performance}} ({{item.performance.executionTime}}ms)
+            </text>
+            <text class="query-suggestion" wx:if="{{item.performance.suggestion}}">{{item.performance.suggestion}}</text>
+          </view>
+        </view>
+      </view>
+      
+      <view class="loading" wx:else>
+        <text>正在生成优化报告...</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作日志 -->
+  <view class="tab-content" wx:if="{{activeTab === 'logs'}}">
+    <view class="section">
+      <text class="section-title">操作日志</text>
+      <scroll-view class="logs-container" scroll-y>
+        <view class="log-item" wx:for="{{logs}}" wx:key="index">
+          <text class="log-time">{{item.split(':')[0]}}:</text>
+          <text class="log-message">{{item.split(':').slice(1).join(':')}}</text>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <view class="instructions">
+    <text class="instructions-title">使用说明</text>
+    <text class="instructions-text">
+      1. 复制索引创建链接，在微信云开发控制台中创建索引
+      2. 创建索引后，查询性能将显著提升
+      3. 重点关注用户登录、商品列表等高频查询的索引优化
+    </text>
+  </view>
+</view>

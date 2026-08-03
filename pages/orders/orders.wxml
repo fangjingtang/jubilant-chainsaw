@@ -1,0 +1,110 @@
+<view class="container">
+  <!-- 顶部导航栏 -->
+  <view class="tab-bar">
+    <view 
+      class="tab-item {{activeTab === item.key ? 'active' : ''}}"
+      wx:for="{{orderStatus}}"
+      wx:key="key"
+      bindtap="onTabChange"
+      data-key="{{item.key}}"
+    >
+      <text class="tab-text">{{item.label}}</text>
+      <view class="tab-indicator" wx:if="{{activeTab === item.key}}"></view>
+    </view>
+  </view>
+
+  <!-- 订单列表 -->
+  <view class="order-list">
+    <view wx:for="{{orders}}" wx:key="id" class="order-item">
+      <!-- 订单头部 -->
+      <view class="order-header">
+        <view class="order-header-left">
+          <text class="order-seller">
+            <text class="seller-label">卖家: </text>
+            <text class="seller-name">{{item.sellerName}}</text>
+          </text>
+          <text class="order-no">
+            <text class="order-no-label">订单号: </text>
+            <text class="order-no-value">{{item.orderNo}}</text>
+          </text>
+        </view>
+        <view class="order-status {{getStatusClass(item.status)}}">
+          <text class="status-text">{{getStatusText(item.status)}}</text>
+          <view class="status-dot"></view>
+        </view>
+      </view>
+
+      <!-- 商品信息 -->
+      <view class="order-content" bindtap="goToOrderDetail" data-id="{{item.id}}">
+        <image class="goods-image" src="{{item.images[0] || '/images/default-goods.png'}}" mode="aspectFill"/>
+        <view class="goods-info">
+          <text class="goods-title">{{item.title}}</text>
+          <text class="goods-desc">{{item.description || '暂无描述'}}</text>
+          <view class="goods-meta">
+            <text class="goods-price">¥{{item.price}}</text>
+            <text class="order-time">{{item.created_at}}</text>
+          </view>
+        </view>
+        <view class="arrow-icon">›</view>
+      </view>
+
+      <!-- 订单底部 -->
+      <view class="order-footer">
+        <view class="order-summary">
+          <text class="summary-text">共1件商品</text>
+          <text class="total-price">
+            <text class="total-label">合计: </text>
+            <text class="total-value">¥{{item.price}}</text>
+          </text>
+        </view>
+        <view class="order-actions">
+          <button
+            wx:if="{{item.status === 'pending_contact'}}"
+            class="action-btn confirm"
+            bindtap="markDelivery"
+            data-id="{{item.id}}"
+          >
+            进入待交付
+          </button>
+          <button
+            wx:if="{{item.status === 'pending_delivery'}}"
+            class="action-btn cancel"
+            bindtap="cancelOrder"
+            data-id="{{item.id}}"
+          >
+            取消订单
+          </button>
+          <button
+            wx:if="{{item.status === 'pending_delivery'}}"
+            class="action-btn confirm"
+            bindtap="confirmReceipt"
+            data-id="{{item.id}}"
+          >
+            确认收货
+          </button>
+          <button
+            class="action-btn detail"
+            bindtap="goToOrderDetail"
+            data-id="{{item.id}}"
+          >
+            查看详情
+          </button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty" wx:if="{{orders.length === 0 && !loading}}">
+    <view class="empty-icon">📋</view>
+    <text class="empty-title">暂无订单</text>
+    <text class="empty-subtitle">您还没有任何订单记录</text>
+    <button class="go-shopping" bindtap="goToIndex">去购物</button>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+</view>

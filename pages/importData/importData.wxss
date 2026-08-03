@@ -1,0 +1,137 @@
+/* pages/importData/importData.wxss */
+.container {
+  padding: 20rpx;
+  min-height: 100vh;
+  background-color: #f5f5f5;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 40rpx;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.env-id {
+  font-size: 24rpx;
+  color: #666;
+  display: block;
+}
+
+.status-section, .progress-section, .logs-section {
+  background: white;
+  padding: 30rpx;
+  border-radius: 10rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.1);
+}
+
+.status-label, .progress-label, .logs-label {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 15rpx;
+}
+
+.status-value {
+  font-size: 26rpx;
+  color: #07c160;
+}
+
+.status-value.error {
+  color: #fa5151;
+}
+
+.progress-bar {
+  width: 100%;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.btn-primary, .btn-secondary, .btn-clear {
+  flex: 1;
+  margin: 0 10rpx;
+  padding: 20rpx;
+  border-radius: 10rpx;
+  font-size: 26rpx;
+  border: none;
+}
+
+.btn-primary {
+  background-color: #07c160;
+  color: white;
+}
+
+.btn-primary[disabled] {
+  background-color: #cccccc;
+  color: #999999;
+}
+
+.btn-secondary {
+  background-color: #10aeff;
+  color: white;
+}
+
+.btn-clear {
+  background-color: #ff6b6b;
+  color: white;
+}
+
+.logs-container {
+  max-height: 300rpx;
+  border: 1rpx solid #eee;
+  border-radius: 5rpx;
+  padding: 15rpx;
+}
+
+.log-item {
+  padding: 10rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.log-item:last-child {
+  border-bottom: none;
+}
+
+.log-time {
+  font-size: 22rpx;
+  color: #999;
+  margin-right: 10rpx;
+}
+
+.log-message {
+  font-size: 22rpx;
+  color: #333;
+}
+
+.instructions {
+  background: white;
+  padding: 30rpx;
+  border-radius: 10rpx;
+  margin-top: 20rpx;
+}
+
+.instructions-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 15rpx;
+}
+
+.instructions-text {
+  font-size: 24rpx;
+  color: #666;
+  line-height: 1.6;
+}

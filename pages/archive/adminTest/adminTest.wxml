@@ -1,0 +1,89 @@
+<view class="container">
+  <view class="header">
+    <text class="title">管理员测试页面</text>
+    <text class="subtitle">用于测试管理员登录和查询功能</text>
+  </view>
+
+  <view class="section">
+    <text class="section-title">管理员用户信息</text>
+    <view class="info-card" wx:if="{{adminUser}}">
+      <view class="info-item">
+        <text class="label">用户名:</text>
+        <text class="value">{{adminUser.username}}</text>
+      </view>
+      <view class="info-item">
+        <text class="label">手机号:</text>
+        <text class="value">{{adminUser.phone}}</text>
+      </view>
+      <view class="info-item">
+        <text class="label">是否管理员:</text>
+        <text class="value">{{adminUser.isAdmin ? '是' : '否'}}</text>
+      </view>
+      <view class="info-item">
+        <text class="label">用户ID:</text>
+        <text class="value">{{adminUser._id}}</text>
+      </view>
+    </view>
+    <view class="info-card" wx:else>
+      <text class="no-data">未找到管理员用户</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <text class="section-title">用户列表 ({{allUsers.length}})</text>
+    <view class="list-container">
+      <view class="list-item" wx:for="{{allUsers}}" wx:key="_id">
+        <view class="item-avatar">
+          <text class="avatar-text">{{item.username ? item.username[0] : 'U'}}</text>
+        </view>
+        <view class="item-info">
+          <text class="item-title">{{item.username || '未知用户'}}</text>
+          <text class="item-subtitle">{{item.phone || '无手机号'}}</text>
+        </view>
+        <view class="item-badge" wx:if="{{item.isAdmin}}">
+          <text>管理员</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <text class="section-title">商品列表 ({{allGoods.length}})</text>
+    <view class="list-container">
+      <view class="list-item" wx:for="{{allGoods}}" wx:key="_id">
+        <view class="item-avatar">
+          <text class="avatar-text">商</text>
+        </view>
+        <view class="item-info">
+          <text class="item-title">{{item.title || '未知商品'}}</text>
+          <text class="item-subtitle">¥{{item.price || 0}}</text>
+        </view>
+        <view class="item-badge" wx:if="{{item.status === 'sold'}}">
+          <text>已售</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <text class="section-title">操作按钮</text>
+    <view class="button-group">
+      <button class="btn" bindtap="testAdminQuery">测试管理员查询</button>
+      <button class="btn" bindtap="createAdminUser">创建管理员用户</button>
+      <button class="btn" bindtap="testDeleteUser">测试删除用户</button>
+      <button class="btn" bindtap="testDeleteGoods">测试删除商品</button>
+      <button class="btn" bindtap="clearLogs">清空日志</button>
+    </view>
+  </view>
+
+  <view class="section">
+    <text class="section-title">日志输出</text>
+    <view class="log-container">
+      <scroll-view scroll-y class="log-scroll">
+        <view class="log-item" wx:for="{{logs}}" wx:key="index">
+          <text>{{item}}</text>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</view>

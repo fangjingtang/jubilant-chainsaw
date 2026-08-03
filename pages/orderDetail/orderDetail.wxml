@@ -1,0 +1,159 @@
+<view class="container">
+  <!-- 加载状态 -->
+  <view class="loading" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 订单详情 -->
+  <view wx:else class="order-detail">
+    <!-- 订单状态 -->
+    <view class="status-section {{getStatusClass(order.status)}}">
+      <view class="status-content">
+        <view class="status-icon">
+          <text wx:if="{{order.status === 'pending_contact' || order.status === 'pending_delivery'}}">⏳</text>
+          <text wx:elif="{{order.status === 'completed'}}">✅</text>
+          <text wx:else>❌</text>
+        </view>
+        <view class="status-info">
+          <text class="status-text">{{getStatusText(order.status)}}</text>
+          <text class="status-desc" wx:if="{{order.status === 'pending_contact' || order.status === 'pending_delivery'}}">请及时处理订单，确保交易顺利</text>
+          <text class="status-desc" wx:elif="{{order.status === 'completed'}}">订单已完成，感谢您的购买</text>
+          <text class="status-desc" wx:else>订单已取消或被拒绝</text>
+        </view>
+      </view>
+      <view class="status-progress" wx:if="{{order.status === 'pending_contact' || order.status === 'pending_delivery'}}">
+        <view class="progress-step active">
+          <view class="step-dot"></view>
+          <text class="step-text">下单成功</text>
+        </view>
+        <view class="progress-line active"></view>
+        <view class="progress-step">
+          <view class="step-dot"></view>
+          <text class="step-text">等待收货</text>
+        </view>
+        <view class="progress-line"></view>
+        <view class="progress-step">
+          <view class="step-dot"></view>
+          <text class="step-text">交易完成</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 商品信息 -->
+    <view class="goods-section">
+      <view class="section-header">
+        <text class="section-title">商品信息</text>
+        <button class="view-btn" bindtap="goToGoodsDetail">查看商品</button>
+      </view>
+      <view class="goods-item">
+        <image class="goods-image" src="{{order.images[0] || '/images/default-goods.png'}}" mode="aspectFill"/>
+        <view class="goods-info">
+          <text class="goods-title">{{order.title}}</text>
+          <text class="goods-desc">{{order.description || '暂无描述'}}</text>
+          <view class="goods-meta">
+            <text class="goods-price">¥{{order.price}}</text>
+            <text class="goods-quantity">x1</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 订单信息 -->
+    <view class="info-section">
+      <view class="section-header">
+        <text class="section-title">订单信息</text>
+      </view>
+      <view class="info-content">
+        <view class="info-item">
+          <text class="info-label">订单编号</text>
+          <text class="info-value">{{order.orderNo}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">下单时间</text>
+          <text class="info-value">{{order.created_at}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">订单状态</text>
+          <view class="info-value status-badge {{getStatusClass(order.status)}}">
+            <text>{{getStatusText(order.status)}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 收货信息 -->
+    <view class="info-section">
+      <view class="section-header">
+        <text class="section-title">收货信息</text>
+      </view>
+      <view class="info-content">
+        <view class="info-item">
+          <text class="info-label">收货人</text>
+          <text class="info-value">{{order.deliveryName || '未填写'}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">联系电话</text>
+          <text class="info-value">{{order.deliveryPhone || '未填写'}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">收货地址</text>
+          <text class="info-value address">{{order.deliveryAddress || '未填写'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 卖家信息 -->
+    <view class="info-section">
+      <view class="section-header">
+        <text class="section-title">卖家信息</text>
+      </view>
+      <view class="info-content">
+        <view class="seller-info">
+          <image class="seller-avatar" src="{{order.sellerAvatar || '/images/default-avatar.png'}}" mode="aspectFill"/>
+          <text class="seller-name">{{order.sellerName}}</text>
+          <button class="contact-btn" bindtap="contactSeller">联系卖家</button>
+        </view>
+      </view>
+    </view>
+
+    <!-- 价格信息 -->
+    <view class="price-section">
+      <view class="section-header">
+        <text class="section-title">价格信息</text>
+      </view>
+      <view class="price-content">
+        <view class="price-item">
+          <text class="price-label">商品金额</text>
+          <text class="price-value">¥{{order.price}}</text>
+        </view>
+        <view class="price-item">
+          <text class="price-label">运费</text>
+          <text class="price-value">¥0.00</text>
+        </view>
+        <view class="price-item total">
+          <text class="price-label">实付金额</text>
+          <text class="price-value total-price">¥{{order.price}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-section" wx:if="{{isBuyer}}">
+      <button
+        wx:if="{{order.status === 'pending_contact' || order.status === 'pending_delivery'}}"
+        class="action-btn cancel"
+        bindtap="cancelOrder"
+      >
+        取消订单
+      </button>
+      <button
+        wx:if="{{order.status === 'pending_contact' || order.status === 'pending_delivery'}}"
+        class="action-btn confirm"
+        bindtap="confirmReceipt"
+      >
+        确认收货
+      </button>
+    </view>
+  </view>
+</view>

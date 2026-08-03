@@ -1,0 +1,29 @@
+<view class="container">
+  <!-- 历史记录列表 -->
+  <view class="history-list" wx:if="{{history.length > 0}}">
+    <view class="history-item fade-in-up" wx:for="{{history}}" wx:key="id" bindtap="showDetail" data-item="{{item}}">
+      <view class="item-header">
+        <text class="time">{{item.changed_at}}</text>
+        <text class="badge" wx:if="{{item.changed_fields._rollback}}">回滚</text>
+      </view>
+      <view class="changes-summary">
+        <text wx:for="{{item.changed_fieldsList}}" wx:key="*this" wx:for-item="field">
+          {{field}}
+        </text>
+        <text wx:if="{{!item.changed_fieldsList || item.changed_fieldsList.length === 0}}">无字段变更</text>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty" wx:if="{{history.length === 0 && !loading}}">
+    <text class="icon">📋</text>
+    <text class="text">暂无修改历史</text>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+</view>

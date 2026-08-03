@@ -1,0 +1,32 @@
+.cs-page { min-height: 100vh; padding-bottom: calc(112rpx + env(safe-area-inset-bottom)); box-sizing: border-box; background: #f7f7f4; }
+.cs-messages { height: calc(100vh - 112rpx - env(safe-area-inset-bottom)); padding: 28rpx 24rpx; box-sizing: border-box; }
+.msg-item { margin-bottom: 28rpx; display: flex; align-items: flex-end; }
+.msg-system { justify-content: flex-start; }
+.msg-user { justify-content: flex-end; }
+.msg-avatar { width: 58rpx; height: 58rpx; display: flex; align-items: center; justify-content: center; border-radius: 18rpx; font-size: 23rpx; font-weight: 700; flex-shrink: 0; }
+.robot-avatar { margin-right: 14rpx; background: #ffe84d; color: #474226; }
+.user-avatar { margin-left: 14rpx; background: #ff8a3d; color: #fff; }
+.msg-content { max-width: 510rpx; padding: 17rpx 20rpx 13rpx; box-sizing: border-box; border-radius: 18rpx; }
+.msg-system .msg-content { border-top-left-radius: 5rpx; background: #fff; color: #373733; box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, .035); }
+.msg-user .msg-content { border-top-right-radius: 5rpx; background: #ff8a3d; color: #fff; }
+.msg-text { display: block; font-size: 25rpx; line-height: 1.6; word-break: break-all; }
+.msg-time { display: block; margin-top: 7rpx; opacity: .58; font-size: 18rpx; text-align: right; }
+.cs-input-bar { position: fixed; right: 0; bottom: 0; left: 0; padding: 16rpx 20rpx calc(16rpx + env(safe-area-inset-bottom)); display: flex; align-items: center; box-sizing: border-box; border-top: 1rpx solid #e9e9e3; background: #fff; }
+.cs-input { height: 74rpx; padding: 0 20rpx; flex: 1; box-sizing: border-box; border-radius: 14rpx; background: #f4f4f0; color: #353530; font-size: 24rpx; }
+.cs-send { width: 112rpx; height: 74rpx; margin-left: 14rpx; display: flex; align-items: center; justify-content: center; border-radius: 14rpx; background: #ff8124; color: #fff; font-size: 24rpx; font-weight: 700; }
+.cs-send:active { opacity: .75; }
+.help-page { min-height: 100vh; padding-bottom: 48rpx; background: #f7f7f4; color: #242424; }
+.help-hero { padding: 42rpx 30rpx 34rpx; background: #ffe84d; }
+.help-eyebrow { display: block; color: #75692a; font-size: 21rpx; }
+.help-title { display: block; margin-top: 10rpx; font-size: 40rpx; font-weight: 800; }
+.help-search { height: 76rpx; margin-top: 26rpx; padding: 0 24rpx; border-radius: 18rpx; box-sizing: border-box; background: #fff; font-size: 23rpx; }
+.help-actions { display: flex; gap: 16rpx; padding: 20rpx 24rpx 4rpx; }
+.help-action { flex: 1; padding: 22rpx 18rpx; border-radius: 16rpx; background: #fff; color: #92928c; font-size: 20rpx; line-height: 1.5; }
+.help-action-title { display: block; margin-bottom: 6rpx; color: #292929; font-size: 25rpx; font-weight: 700; }
+.faq-list { margin: 20rpx 24rpx; padding: 24rpx 20rpx; border-radius: 18rpx; background: #fff; }
+.faq-heading { display: block; margin-bottom: 8rpx; font-size: 28rpx; font-weight: 700; }
+.faq-item { padding: 20rpx 0; border-bottom: 1rpx solid #f0f0ec; }
+.faq-item:last-child { border-bottom: 0; }
+.faq-question { display: flex; align-items: center; justify-content: space-between; color: #333; font-size: 24rpx; font-weight: 600; }
+.faq-answer { display: block; margin-top: 12rpx; color: #777; font-size: 21rpx; line-height: 1.6; }
+.help-empty { padding: 34rpx 0; color: #aaa; text-align: center; font-size: 21rpx; }
